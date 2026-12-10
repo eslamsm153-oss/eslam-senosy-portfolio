@@ -149,7 +149,7 @@ html[dir=rtl] .meter i{left:auto;right:0}
 .pgw .pill{border:1.5px solid var(--ink)}.pgb{width:max-content;position:sticky;top:12px;z-index:2}
 .pgh{font-size:clamp(48px,9vw,130px)}
 .pgc{position:relative;aspect-ratio:16/9;border:1.5px solid var(--ink);overflow:hidden;background:var(--paper)}
-.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px;border-top:1.5px solid var(--ink);padding-top:20px}.kp b{display:block;font-size:clamp(40px,6vw,84px);color:var(--red)}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px;border-top:1.5px solid var(--ink);padding-top:20px}.kp b{display:block;font-size:clamp(40px,6vw,84px);color:var(--red)}.kp b.k-long{font-size:clamp(20px,2.4vw,34px)}
 .pgg{display:grid;grid-template-columns:1fr 1fr;gap:5vw}.lead{font-size:clamp(16px,1.6vw,20px);max-width:60ch}.pgg h3,.pgr h3{margin-bottom:10px}.pgg ol{padding-inline-start:20px;display:grid;gap:8px}.pgg .lead{text-align:justify}
 .pgr{border-top:1.5px solid var(--ink);padding-top:20px}.pgr .d{font-size:clamp(32px,5vw,64px);color:var(--red);margin-bottom:10px}
 .gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}.gal img{width:100%;border:1.5px solid var(--ink)}
@@ -299,6 +299,96 @@ footer{background:radial-gradient(circle at 85% 20%,color-mix(in srgb,var(--red)
 .blog-article-actions{display:flex;gap:12px;flex-wrap:wrap}.blog-article-actions .pill{width:max-content}
 @media(max-width:960px){.blog-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){.blog-grid{grid-template-columns:1fr}.blog-card-body{padding:18px}.blog-video{border-radius:18px}}
+/* ===== REDESIGN 2026-12-10: Priya-style hero, Projects, Years — navy/teal/burgundy from portrait ===== */
+.dark{--red:#d1607f;--red2:#b04a68}
+.hero2{background:radial-gradient(circle at 88% 12%,rgba(37,168,207,.16),transparent 34rem),radial-gradient(circle at 8% 88%,rgba(112,18,44,.35),transparent 30rem),var(--loam);color:var(--fg);padding:calc(96px + env(safe-area-inset-top,0px)) 6vw 8vh}
+.hero2-grid{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:clamp(24px,4vw,64px);max-width:1280px;margin:0 auto;align-items:stretch}
+.hero2-photo{margin:0;border-radius:26px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.4);min-height:420px}
+.hero2-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.hero2-main{display:grid;gap:18px;align-content:start}
+.hero2-kick{color:var(--accent2);font-weight:700}
+.hero2-title{font-size:clamp(32px,5.4vw,84px);line-height:1.02}
+.hero2-title .hl-t{color:var(--accent2)}
+.hero2-sub{color:rgba(244,250,252,.72);font-size:clamp(15px,1.5vw,19px)}
+.hero2-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:26px;padding:clamp(18px,2.6vw,28px);display:grid;gap:18px;box-shadow:0 24px 60px rgba(0,0,0,.28)}
+.hero2-card-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.hero2-tabs{display:flex;gap:8px;flex-wrap:wrap}
+.hero2-tab{border:1px solid rgba(255,255,255,.2);border-radius:99px;padding:10px 18px;background:transparent;color:var(--fg);font:700 13px Inter,Cairo,sans-serif;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.hero2-tab:hover{border-color:var(--accent2);color:var(--accent2)}
+.hero2-tab[aria-selected=true]{background:#8a1a3a;border-color:#8a1a3a;color:#fff}
+.hero2-badge{border:1px solid rgba(255,255,255,.2);border-radius:99px;padding:8px 14px;color:var(--accent2);font-weight:700}
+.hero2-metric{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.hero2-num{font-size:clamp(52px,7vw,96px);color:var(--accent2);line-height:1}
+.hero2-metric-label{color:rgba(244,250,252,.72);font-weight:700}
+.hero2-line{color:rgba(244,250,252,.85);max-width:56ch;line-height:1.7}
+.hero2-tags{display:flex;gap:8px;flex-wrap:wrap}
+.hero2-tag{border:1px solid rgba(255,255,255,.22);border-radius:99px;padding:6px 12px;font:500 11px/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:rgba(244,250,252,.85)}
+.hero2-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.hero2-cv{color:#fff;border-color:#8a1a3a;background:#8a1a3a}
+.hero2-cv:hover{background:#6e142e;border-color:#6e142e;color:#fff}
+.hero2-case{border:0;background:transparent;color:var(--accent2);font:700 13px Inter,Cairo,sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;padding:10px 4px}
+.hero2-case:hover{text-decoration:underline}
+.hero2-why{border-top:1px solid rgba(255,255,255,.14);padding-top:18px;display:grid;gap:10px}
+.hero2-why h2{color:var(--accent2)}
+.hero2-why p{color:rgba(244,250,252,.82);line-height:1.8;font-size:15px}
+.hero2-why p b{color:#fff}
+.hero2-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;border-top:1px solid rgba(255,255,255,.14);padding-top:18px}
+.hero2-stats b{display:block;font-size:clamp(30px,3.6vw,52px);color:#fff}
+.hero2-stats p{color:rgba(244,250,252,.62);font-weight:700}
+.avail-bar{max-width:1280px;margin:34px auto 0;display:flex;gap:12px;align-items:center;border:1px solid rgba(255,255,255,.16);border-radius:99px;padding:14px 22px;background:rgba(255,255,255,.05);color:rgba(244,250,252,.85)}
+.avail-dot{color:var(--accent2)}
+/* projects */
+.proj-head{display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:24px}.proj-intro{margin-top:0}
+.proj-head h2{margin-bottom:0}
+.proj-filters{display:flex;gap:8px;flex-wrap:wrap}
+.proj-filter{border:1px solid var(--hl);border-radius:99px;padding:10px 18px;background:rgba(255,255,255,.55);color:var(--ink);font:700 12px Inter,Cairo,sans-serif;letter-spacing:.06em;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.proj-filter:hover{border-color:color-mix(in srgb,var(--red) 45%,transparent)}
+.proj-filter[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:28px}
+.proj-card{border:1px solid var(--hl);border-radius:26px;padding:16px;background:rgba(255,255,255,.92);box-shadow:var(--shadow);display:grid;gap:10px;align-content:start;transition:transform .35s var(--e),border-color .3s,box-shadow .3s}
+.proj-card:hover{transform:translateY(-6px);border-color:color-mix(in srgb,var(--red) 40%,transparent);box-shadow:var(--shadow-lg)}
+.proj-cover{position:relative;width:100%;aspect-ratio:16/9;border:0;border-radius:18px;overflow:hidden;cursor:pointer;padding:0;background:linear-gradient(135deg,var(--loam),#0a4a63 55%,var(--red2));display:grid;place-items:center}
+.proj-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;padding:18px}
+.proj-initial{font-size:clamp(56px,7vw,96px);color:rgba(255,255,255,.92)}
+.proj-meta{color:var(--red2);font-weight:700}
+.proj-card h3{font-size:clamp(24px,2.6vw,34px);line-height:1.1}
+.proj-card h3 button{all:unset;cursor:pointer}
+.proj-card h3 button:hover{color:var(--red2)}
+.proj-desc{color:var(--mut);line-height:1.7}
+.proj-metric{font-weight:700;color:var(--red2);font-size:15px}
+.proj-tags{display:flex;gap:8px;flex-wrap:wrap}
+.proj-tag{border:1px solid var(--hl);border-radius:99px;padding:5px 11px;font:500 11px/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mut);background:rgba(255,255,255,.6)}
+.proj-link{justify-self:start;border:0;background:transparent;color:var(--red2);font:700 13px Inter,Cairo,sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;padding:6px 0}
+.proj-link:hover{text-decoration:underline}
+/* years */
+.years-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(28px,5vw,72px);align-items:start}
+.years-left{display:grid;gap:18px;align-content:start}
+.years-left h2{margin-bottom:0}
+.years-left .lead{max-width:60ch}
+.skill-groups{display:grid;gap:18px;margin-top:8px}
+.skill-group h3{color:var(--red2);margin-bottom:10px}
+.skill-chips{display:flex;gap:8px;flex-wrap:wrap}
+.skill-chip{border:1px solid var(--hl);border-radius:99px;padding:8px 16px;background:rgba(255,255,255,.7);font:700 13px Inter,Cairo,sans-serif}
+.years-right{display:grid;gap:20px;align-content:start}
+.cv-card{border:1px solid var(--hl);border-radius:22px;padding:22px;background:var(--loam);color:var(--fg);display:grid;gap:8px}
+.cv-card .cv-name{font-size:20px;font-weight:700}
+.cv-card .cv-meta{color:rgba(244,250,252,.6)}
+.cv-card .cvb{color:#fff;border-color:var(--red);background:var(--red);justify-self:start;margin-top:6px}
+.cv-card .cvb:hover{background:var(--red2);border-color:var(--red2);color:#fff}
+.timeline{list-style:none;display:grid;gap:0;border-inline-start:1.5px solid var(--hl);padding-inline-start:22px}
+.timeline li{display:grid;gap:2px;padding:14px 0;border-bottom:1px solid var(--hl)}
+.timeline li:last-child{border-bottom:0}
+.tl-date{color:var(--accent2);font-family:var(--mono);font-weight:700}
+.tl-role{font-size:20px}
+.tl-co{color:var(--mut);font-size:14px}
+/* case-study steps numbered 01-04 */
+.pgg ol{counter-reset:step;list-style:none;padding-inline-start:0}
+.pgg ol li{counter-increment:step;position:relative;padding-inline-start:52px;margin-bottom:14px}
+.pgg ol li::before{content:'0' counter(step);position:absolute;inset-inline-start:0;top:0;font-family:var(--disp);font-size:22px;color:var(--red)}
+.pgc img{object-fit:contain;padding:clamp(16px,3vw,32px)}
+@media(max-width:960px){.hero2-grid{grid-template-columns:1fr}.hero2-photo{min-height:0;aspect-ratio:4/3;max-height:52svh}.hero2-photo img{object-fit:cover}.proj-grid{grid-template-columns:1fr}.years-grid{grid-template-columns:1fr}}
+@media(max-width:720px){.hero2{padding:calc(84px + env(safe-area-inset-top,0px)) 4vw 6vh}.hero2-stats{grid-template-columns:1fr 1fr}.hero2-num{font-size:56px}.avail-bar{border-radius:20px}.proj-head{flex-direction:column;align-items:start}.proj-card{border-radius:20px}}
+
 /* ===== LOCAL ADMIN PANEL (?admin=1) ===== */
 #admin{position:fixed;inset:0;z-index:600;overflow:auto;background:#eef1f6;color:#11182c;direction:rtl;font:400 14px/1.6 Inter,Cairo,sans-serif}#admin[hidden]{display:none}
 .admin-shell{width:min(1240px,100%);margin:auto;padding:22px}.admin-head{position:sticky;top:0;z-index:4;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;background:rgba(238,241,246,.94);backdrop-filter:blur(14px)}
@@ -348,8 +438,18 @@ footer{background:radial-gradient(circle at 85% 20%,color-mix(in srgb,var(--red)
 /* ===== EDIT HERE: all names, numbers and copy live in C ===== */
 const C={
 en:{name:'ESLAM SENOSY MAHMOUD',mono:'ES',kick:'Media Buyer · Egypt & GCC',
-nav:[['brand-logos','Brands'],['work','Experience'],['projects','Results'],['blog','Blog'],['services','Services'],['faq','FAQ'],['book','Book a call']],
+nav:[['brand-logos','Brands'],['work','Experience'],['projects','Projects'],['blog','Blog'],['services','Services'],['faq','FAQ'],['book','Book a call']],
 meta:['2 years','Google Ads · Meta · TikTok · Snapchat · Shopify','Egypt · GCC · Iraq · Syria'],
+heroH:'I turn ad spend into measurable <span class="hl-t">sales.</span>',
+heroSub:'Eslam Senosy Mahmoud · Media Buyer · Egypt & GCC',
+heroAvail:'Available for new clients',
+heroAvailText:'Media buying for clinics, stores and brands in Egypt & the Gulf — remote, results first.',
+yearsH:'Two years of turning ad spend into sales.',
+yearsP1:'I’m a media buyer who cares about the first pound you spend on ads. I’ve managed and scaled performance campaigns for clinics, stores and brands across Egypt, the Gulf, Iraq and Syria — turning spend into sales, bookings and orders.',
+yearsP2:'Most comfortable in Meta, TikTok, Snapchat and Google Ads. Happy to own a campaign from the audit to the last sale — and to show you the numbers, not just the promises.',
+yearsCv:'Eslam Senosy Mahmoud — CV',
+yearsCvMeta:'Google Docs',
+yearsRole:'Media Buyer',
 mh:'Why I can help you',
 mf:'I can help you increase sales and grow your business because I have hands-on experience managing and scaling performance-driven campaigns across <b>Egypt, the GCC, Iraq, and Syria</b>. With expertise in Meta Ads, TikTok Ads, Snapchat Ads, and Google Ads, I use data-driven strategies to reach the right audience, optimize ad spend, and maximize ROAS across industries including <b>healthcare, F&amp;B, fashion, cosmetics, and e-commerce</b>.',
 lh:'Brands I’m proud to have worked with',lt:'A selection of brands I’ve collaborated with across different industries.',
@@ -363,10 +463,10 @@ jh:'My experience',
 ms:[['[YEAR]','[Company 1]'],['[YEAR]','[Company 2]'],['[YEAR]','[Company 3]'],['[YEAR]','[Company 4]'],['[YEAR]','[Company 5]']],
 ch:[['[YEAR]','Where it started','How I got into media buying and my first campaigns.'],['[YEAR]','First big accounts','Clinics, FMCG and cosmetics across Egypt and the Gulf.'],['[YEAR]','Now','What I run today and what I am building next.']],
 stats:[[0,'','Years of experience'],[0,'M+','EGP spend managed'],[0,'+','Clients'],[0,'','Ad platforms']],
-ph:'Campaign results',pt:'Choose an industry to see its brands, then open a brand to browse campaign screenshots by platform.',
+ph:'Projects',pt:'Six projects, six results. Open any project to see the full case study.',
 rz:{brands:'brands',view:'View results',select:'Selected industry',platforms:'Advertising platforms',screenshot:'Campaign screenshot',add:'Add the original campaign image here',empty:'Image slots are ready for your real campaign screenshots.',noResults:'No campaigns added for this platform yet.'},
 blog:{title:'Blog',intro:'Articles, practical notes and videos about media buying and performance marketing.',emptyTitle:'New articles are coming soon',emptyText:'This space is ready for your articles, images and YouTube videos.',read:'Read article',watch:'Watch on YouTube',back:'Back to blog',image:'Article image'},
-pg:{back:'Back',problem:'The problem',did:'What I did',res:'The result',prev:'Previous',next:'Next',cta:'Start a project like this',view:'View project',about:'About',didb:'What I did there',hl:'Highlights',site:'Visit website'},
+pg:{back:'Back',problem:'The problem',did:'What I did',res:'The result',prev:'Previous',next:'Next',cta:'Start a project like this',view:'View project',about:'About',didb:'What I did there',hl:'Highlights',site:'Visit website',role:'My role',changed:'What changed',caseStudy:'Case study'},
 pr:[['[Client A]','Healthcare','Few bookings from a large spend.','Rebuilt the structure and tested creatives by service.','Bookings +[X]%'],['[Client B]','FMCG','Messages came in but did not turn into orders.','Changed the offer and the message flow.','Orders +[X]%'],['[Client C]','Cosmetics','Leads were cheap but unqualified.','Added qualifying questions and tracking.','CPL −[X]%']],
 sh:'Services',
 sv:[['Meta ads management','Structure, creatives, weekly optimisation','From [X]'],['TikTok ads','Creative testing and scaling','From [X]'],['Account audit','What is wrong and what to fix first','From [X]'],['Full media plan','Budget split, funnel, KPIs','From [X]'],['Tracking setup','Pixel, CAPI and GTM','From [X]'],['Reporting','A clear report every week','From [X]']],
@@ -375,8 +475,18 @@ bk:{k:'Book a call',h:'Book your free call',p:'Tell me about your business and y
 fq:[['What budget do I need?','It depends on the sector. We agree a test budget first.'],['Is there a contract?','Monthly. You can stop at any time.'],['How often do I get reports?','Weekly, plus a full monthly report.'],['How fast will I see results?','Early signals in the first 7 days. Stable results after 30.']],
 ct:'Let’s talk about your budget.',lk:[['WhatsApp','https://wa.me/201505572650'],['Call','tel:+201505572650'],['Email','https://mail.google.com/mail/?view=cm&fs=1&to=eslam.s.m153@gmail.com'],['LinkedIn','https://www.linkedin.com/in/eslam-senosy'],['Instagram','https://www.instagram.com/mediabuyer_eslam/'],['Facebook','https://www.facebook.com/profile.php?id=61580564301195'],['YouTube','https://youtube.com/@eslamsenosy153']]},
 ar:{name:'إسلام سنوسي محمود',mono:'إ',kick:'ميديا باير · مصر والخليج',
-nav:[['brand-logos','البراندات'],['work','خبرتي'],['projects','النتائج'],['blog','المدونة'],['services','الخدمات'],['faq','أسئلة'],['book','احجز مكالمة']],
+nav:[['brand-logos','البراندات'],['work','خبرتي'],['projects','المشاريع'],['blog','المدونة'],['services','الخدمات'],['faq','أسئلة'],['book','احجز مكالمة']],
 meta:['سنتين خبرة','جوجل إدز · ميتا · تيك توك · سناب شات · شوبيفاي','مصر · الخليج · العراق · سوريا'],
+heroH:'أحوّل الإنفاق الإعلاني إلى <span class="hl-t">مبيعات.</span>',
+heroSub:'إسلام سنوسي محمود · ميديا باير · مصر والخليج',
+heroAvail:'متاح لعملاء جدد',
+heroAvailText:'ميديا باينج للعيادات والمتاجر والبراندات في مصر والخليج — عن بُعد، والنتائج أولاً.',
+yearsH:'سنتان من تحويل الإنفاق الإعلاني إلى مبيعات.',
+yearsP1:'أنا ميديا باير بيهتم بأول جنيه بتصرفه على الإعلانات. أدرت ووسّعت حملات أداء لعيادات ومتاجر وبراندات في مصر والخليج والعراق وسوريا — وحوّلت الإنفاق لمبيعات وحجوزات وأوردرات.',
+yearsP2:'أكتر المنصات اللي مرتاح فيها: ميتا وتيك توك وسناب شات وجوجل إدز. وأقدر أمسك الحملة من الفحص لحد آخر بيعة — وأوريك الأرقام مش الوعود بس.',
+yearsCv:'إسلام سنوسي محمود — السيرة الذاتية',
+yearsCvMeta:'مستند جوجل',
+yearsRole:'ميديا باير',
 mh:'ليه أنا هقدر أساعدك',
 mf:'أقدر أساعدك تزوّد مبيعاتك وتكبّر بيزنسك لأن عندي خبرة عملية في إدارة وتوسيع حملات الأداء في <b>مصر والخليج والعراق وسوريا</b>. بخبرتي في إعلانات ميتا وتيك توك وسناب شات وجوجل، باستخدم استراتيجيات مبنية على البيانات علشان أوصل للجمهور المناسب، وأحسّن الإنفاق الإعلاني، وأعلّي الـ ROAS في مجالات زي <b>الرعاية الصحية والمطاعم والموضة والكوزماتك والتجارة الإلكترونية</b>.',
 lh:'براندات فخور إني اشتغلت معاهم',lt:'مجموعة من البراندات اللي تعاونت معاها في مجالات مختلفة.',
@@ -390,10 +500,10 @@ jh:'خبرتي',
 ms:[['[السنة]','[شركة 1]'],['[السنة]','[شركة 2]'],['[السنة]','[شركة 3]'],['[السنة]','[شركة 4]'],['[السنة]','[شركة 5]']],
 ch:[['[السنة]','البداية','إزاي دخلت ميديا باينج وأول حملاتي.'],['[السنة]','أول حسابات كبيرة','عيادات وFMCG وكوزماتك في مصر والخليج.'],['[السنة]','دلوقتي','اللي بشغله النهارده واللي ببنيه.']],
 stats:[[0,'','سنوات خبرة'],[0,'M+','جنيه إنفاق مُدار'],[0,'+','عميل'],[0,'','منصات إعلانية']],
-ph:'نتائج الحملات',pt:'اختار المجال لتظهر البراندات، وبعدين افتح أي براند لتشوف صور الحملات مقسمة حسب المنصة.',
+ph:'المشاريع',pt:'ستة مشاريع وست نتائج. افتح أي مشروع لتشوف دراسة الحالة الكاملة.',
 rz:{brands:'براندات',view:'شوف النتائج',select:'المجال المختار',platforms:'المنصات الإعلانية',screenshot:'صورة من الحملة',add:'ضيف صورة الحملة الأصلية هنا',empty:'أماكن الصور جاهزة لإضافة لقطات الحملات الحقيقية.',noResults:'لسه مفيش حملات مضافة للمنصة دي.'},
 blog:{title:'المدونة',intro:'مقالات وملاحظات عملية وفيديوهات عن الميديا باينج والتسويق بالأداء.',emptyTitle:'مقالات جديدة قريبًا',emptyText:'المساحة دي جاهزة لمقالاتك وصورك وفيديوهات YouTube.',read:'اقرأ المقال',watch:'شاهد على YouTube',back:'رجوع للمدونة',image:'صورة المقال'},
-pg:{back:'رجوع',problem:'المشكلة',did:'اللي عملته',res:'النتيجة',prev:'السابق',next:'التالي',cta:'ابدأ مشروع زي ده',view:'شوف المشروع',about:'نبذة',didb:'اللي عملته هناك',hl:'أبرز النتائج',site:'زور الموقع'},
+pg:{back:'رجوع',problem:'المشكلة',did:'اللي عملته',res:'النتيجة',prev:'السابق',next:'التالي',cta:'ابدأ مشروع زي ده',view:'شوف المشروع',about:'نبذة',didb:'اللي عملته هناك',hl:'أبرز النتائج',site:'زور الموقع',role:'دوري',changed:'إيه اللي اتغير',caseStudy:'دراسة الحالة'},
 pr:[['[العميل أ]','رعاية صحية','حجوزات قليلة رغم إنفاق كبير.','أعدت بناء الهيكل واختبرت الكريتيف لكل خدمة.','الحجوزات +[X]%'],['[العميل ب]','FMCG','رسائل كتير ومفيش أوردرات.','غيّرت العرض ومسار الرسائل.','الأوردرات +[X]%'],['[العميل ج]','كوزماتك','ليدز رخيصة لكن غير مؤهلة.','أضفت أسئلة تأهيل وتتبع.','تكلفة الليد −[X]%']],
 sh:'الخدمات',
 sv:[['إدارة إعلانات ميتا','هيكل وكريتيف وتحسين أسبوعي','من [X]'],['إعلانات تيك توك','اختبار كريتيف وتوسّع','من [X]'],['فحص الحساب','إيه الغلط وإيه تصلحه الأول','من [X]'],['خطة ميديا كاملة','توزيع الميزانية والـ Funnel والـ KPIs','من [X]'],['إعداد التتبع','Pixel وCAPI وGTM','من [X]'],['التقارير','تقرير واضح كل أسبوع','من [X]']],
@@ -402,9 +512,10 @@ bk:{k:'احجز مكالمة',h:'احجز مكالمتك المجانية',p:'ق
 fq:[['محتاج ميزانية قد إيه؟','بتختلف حسب المجال. بنتفق على ميزانية تجربة الأول.'],['فيه عقد؟','شهري. تقدر توقف في أي وقت.'],['كل قد إيه التقارير؟','أسبوعي، وتقرير شهري كامل.'],['إمتى هشوف نتيجة؟','مؤشرات أولى في 7 أيام. نتيجة مستقرة بعد 30.']],
 ct:'تعالى نتكلم عن ميزانيتك.',lk:[['واتساب','https://wa.me/201505572650'],['اتصال','tel:+201505572650'],['إيميل','https://mail.google.com/mail/?view=cm&fs=1&to=eslam.s.m153@gmail.com'],['لينكدإن','https://www.linkedin.com/in/eslam-senosy'],['إنستجرام','https://www.instagram.com/mediabuyer_eslam/'],['فيسبوك','https://www.facebook.com/profile.php?id=61580564301195'],['يوتيوب','https://youtube.com/@eslamsenosy153']]}};
 /* ===== COLOR STYLE: change this one word: 'midnight' | 'ocean' | 'plum' | 'forest' ===== */
-const PALETTE='midnight';
+const PALETTE='teal';
 const PALETTES={
 midnight:{cream:'#f2f4f8',ink:'#11182c',red:'#6d5dfc',red2:'#5142d9',paper:'#ffffff',loam:'#090e1c',on:'#11182c',fg:'#f8faff',accent2:'#2dd4bf'},
+teal:{cream:'#eef4f6',ink:'#0a2436',red:'#70122c',red2:'#560d22',paper:'#ffffff',loam:'#001824',on:'#0a2436',fg:'#f4fafc',accent2:'#25a8cf'},
 ice:{cream:'#0b0b0c',ink:'#ffffff',red:'#44DAFD',red2:'#0b7f9c',paper:'#F3F1E9',loam:'#111214',on:'#0b0b0c',fg:'#ffffff'},
 ocean:{cream:'#e3ecf0',ink:'#0b1d2a',red:'#ff6a2b',red2:'#c94a12',paper:'#fbfdfe',loam:'#0a2233'},
 plum:{cream:'#ece3ee',ink:'#1c1024',red:'#e8286a',red2:'#a5174a',paper:'#fffafd',loam:'#2a0f35'},
@@ -426,16 +537,128 @@ let ADMIN_STATE=readAdminState();
    img: cover image. Published pages block remote image URLs, so use a data: URI (embedded image) or send me the photo and I embed it. Empty = generated art.
    gallery: more images for the detail page (same rule). Share a project directly with  <page-link>#p-<id>  ===== */
 const PROJECTS=[
-{id:'clinic',img:'',gallery:[],
- en:{client:'[Client A]',sector:'Healthcare',platform:'Meta · 30 days',problem:'Few bookings from a large spend.',steps:['Audited the account and the booking flow.','Split campaigns by service and tested creatives per service.','Added tracking from click to booked appointment.'],result:'Bookings +[X]%',text:'[Longer description of the result and what changed.]',kpis:[['+[X]%','Bookings'],['−[X]%','Cost per booking'],['[X]','Ad spend']],quote:''},
- ar:{client:'[العميل أ]',sector:'رعاية صحية',platform:'ميتا · 30 يوم',problem:'حجوزات قليلة رغم إنفاق كبير.',steps:['فحص الحساب ومسار الحجز.','تقسيم الحملات حسب الخدمة واختبار الكريتيف لكل خدمة.','إضافة تتبع من الكليك لحد الحجز.'],result:'الحجوزات +[X]%',text:'[وصف أطول للنتيجة وإيه اللي اتغير.]',kpis:[['+[X]%','الحجوزات'],['−[X]%','تكلفة الحجز'],['[X]','الإنفاق']],quote:''}},
-{id:'fmcg',img:'',gallery:[],
- en:{client:'[Client B]',sector:'FMCG',platform:'Meta + TikTok · 7 days',problem:'Messages came in but did not turn into orders.',steps:['Changed the offer and the first message.','Built a short reply flow on WhatsApp.','Tested two creative angles on each platform.'],result:'Orders +[X]%',text:'[Longer description.]',kpis:[['+[X]%','Orders'],['[X]','Messages'],['15k EGP','Budget']],quote:''},
- ar:{client:'[العميل ب]',sector:'FMCG',platform:'ميتا + تيك توك · 7 أيام',problem:'رسائل كتير ومفيش أوردرات.',steps:['تغيير العرض والرسالة الأولى.','بناء مسار ردود قصير على واتساب.','اختبار زاويتين كريتيف على كل منصة.'],result:'الأوردرات +[X]%',text:'[وصف أطول.]',kpis:[['+[X]%','الأوردرات'],['[X]','الرسائل'],['15 ألف جنيه','الميزانية']],quote:''}},
-{id:'realestate',img:'',gallery:[],
- en:{client:'[Client C]',sector:'Real estate',platform:'Meta · 60 days',problem:'Leads were cheap but unqualified.',steps:['Added qualifying questions to the lead form.','Set up tracking down to the sales call.','Moved budget to the audiences that closed.'],result:'CPL −[X]%',text:'[Longer description.]',kpis:[['−[X]%','Cost per lead'],['[X]%','Qualified leads'],['[X]','Closed deals']],quote:''},
- ar:{client:'[العميل ج]',sector:'عقارات',platform:'ميتا · 60 يوم',problem:'ليدز رخيصة لكن غير مؤهلة.',steps:['إضافة أسئلة تأهيل في فورم الليد.','إعداد تتبع لحد مكالمة المبيعات.','نقل الميزانية للجماهير اللي قفلت صفقات.'],result:'تكلفة الليد −[X]%',text:'[وصف أطول.]',kpis:[['−[X]%','تكلفة الليد'],['[X]%','ليدز مؤهلة'],['[X]','صفقات مقفولة']],quote:''}}
+{id:'abu-el-khair',img:'./assets/logos/12.webp',gallery:[],cat:'fnb',year:2026,tags:['Meta','TikTok'],
+ en:{client:'Abu El Khair',title:'Abu El Khair — Meta & TikTok',sector:'Food & beverage',platform:'Egypt · Jul 2026 – Now',
+  desc:'Syrian-products store and bakery in Egypt — Meta and TikTok ads, managed remotely since July 2026.',
+  problem:'Abu El Khair is a Syrian-products store and bakery in Egypt. I have run its Meta and TikTok ads remotely since July 2026, with a monthly spend of 45,000–60,000 EGP.',
+  role:'Media Buyer — I manage the Meta and TikTok accounts, the campaign structure and the orders flow, remotely.',
+  steps:['Managed Meta and TikTok ads remotely since July 2026','Monthly spend 45,000–60,000 EGP, scaled on the winning campaigns','Orders tracked through the dashboard and the WhatsApp flow'],
+  result:'142,376 EGP spend → 5,008,054 EGP sales · ROAS 35.17x',
+  text:'In November 2026 alone the store did 3,073 orders and 1,725,712.5 EGP in sales on 71,527.85 EGP of spend — ROAS 24.13.',
+  kpis:[['35.17x','ROAS'],['5,008,054 EGP','Sales in 3 months'],['3,073','Orders in Nov 2026']],quote:''},
+ ar:{client:'أبو الخير',title:'أبو الخير — ميتا وتيك توك',sector:'مطاعم وأغذية',platform:'مصر · يوليو 2026 – الآن',
+  desc:'متجر منتجات سورية ومخبز في مصر — إعلانات ميتا وتيك توك، بإدارة عن بُعد من يوليو 2026.',
+  problem:'أبو الخير متجر منتجات سورية ومخبز في مصر. بدير إعلاناته على ميتا وتيك توك عن بُعد من يوليو 2026، بميزانية شهرية 45,000–60,000 جنيه.',
+  role:'ميديا باير — بدير حسابات ميتا وتيك توك وهيكل الحملات ومسار الأوردرات، عن بُعد.',
+  steps:['إدارة إعلانات ميتا وتيك توك عن بُعد من يوليو 2026','ميزانية شهرية 45,000–60,000 جنيه مع التوسع على الحملات الرابحة','تتبع الأوردرات من خلال الداشبورد ومسار واتساب'],
+  result:'صرف 142,376 جنيه وحقق مبيعات 5,008,054 جنيه · ROAS 35.17x',
+  text:'في نوفمبر 2026 لوحده المتجر عمل 3,073 طلب ومبيعات 1,725,712.5 جنيه على صرف 71,527.85 جنيه — ROAS 24.13.',
+  kpis:[['35.17x','العائد على الإنفاق'],['5,008,054 جنيه','مبيعات في 3 شهور'],['3,073','طلب في نوفمبر 2026']],quote:''}},
+{id:'jarabatcom',img:'',gallery:[],cat:'ecommerce',year:2025,tags:['Meta'],
+ en:{client:'Jarabatcom',title:'Jarabatcom — Meta sales',sector:'E-commerce',platform:'Egypt · Nov 2025 – Mar 2026',
+  desc:'Online store — Meta ads from November 2025 to March 2026.',
+  problem:'An online store I ran Meta ads for from November 2025 to March 2026.',
+  role:'Media Buyer — Meta ads management for the store.',
+  steps:['Managed Meta ads for the store, November 2025 – March 2026','Scaled spend to 160,000 EGP over the period'],
+  result:'160,000 EGP spend → 5,000,000 EGP sales · ROAS 30.89x',
+  text:'Five months of Meta ads turned 160,000 EGP of spend into 5,000,000 EGP of sales.',
+  kpis:[['30.89x','ROAS'],['5,000,000 EGP','Sales'],['160,000 EGP','Ad spend']],quote:''},
+ ar:{client:'جراباتكوم',title:'جراباتكوم — مبيعات ميتا',sector:'تجارة إلكترونية',platform:'مصر · نوفمبر 2025 – مارس 2026',
+  desc:'متجر إلكتروني — إعلانات ميتا من نوفمبر 2025 لمارس 2026.',
+  problem:'متجر إلكتروني أدرت إعلانات ميتا له من نوفمبر 2025 لمارس 2026.',
+  role:'ميديا باير — إدارة إعلانات ميتا للمتجر.',
+  steps:['إدارة إعلانات ميتا للمتجر، نوفمبر 2025 – مارس 2026','التوسع بالإنفاق إلى 160,000 جنيه خلال الفترة'],
+  result:'صرف 160,000 جنيه وحقق مبيعات 5,000,000 جنيه · ROAS 30.89x',
+  text:'خمس شهور إعلانات ميتا حوّلت 160,000 جنيه صرف إلى 5,000,000 جنيه مبيعات.',
+  kpis:[['30.89x','العائد على الإنفاق'],['5,000,000 جنيه','المبيعات'],['160,000 جنيه','الإنفاق الإعلاني']],quote:''}},
+{id:'sumuo',img:'./assets/logos/05.webp',gallery:[],cat:'healthcare',year:2026,tags:['TikTok','Google Ads'],
+ en:{client:'Sumuo',title:'Sumuo — TikTok & Google leads',sector:'Clinics & healthcare',platform:'Saudi Arabia · Dec 2026',
+  desc:'Medical complex in Saudi Arabia — TikTok and Google ads with a year-end strategy report.',
+  problem:'Sumuo Medical Complex in Saudi Arabia. I produce its TikTok and Google ad reports, and delivered the year-end strategy report for 6–9 December 2026.',
+  role:'Media Buyer — TikTok and Google reporting and the year-end strategy.',
+  steps:['Produced the TikTok and Google ad reports','Delivered the year-end strategy report for 6–9 December 2026','Recommended recharging and raising budget 20% per specialty, then 20% every 3 days while stable'],
+  result:'2,548.93 SAR spend → 169 clients · 15.08 SAR per client',
+  text:'Laser for women was the cheapest specialty of the year at 7.15 SAR per client.',
+  kpis:[['15.08 SAR','Cost per client'],['169','Clients'],['2,548.93 SAR','Spend · 6–9 Dec 2026']],quote:''},
+ ar:{client:'سمو',title:'سمو — ليدز تيك توك وجوجل',sector:'عيادات ورعاية صحية',platform:'السعودية · ديسمبر 2026',
+  desc:'مجمع طبي في السعودية — إعلانات تيك توك وجوجل مع تقرير استراتيجية نهاية العام.',
+  problem:'مجمع سمو الطبي في السعودية. بعمل تقارير إعلانات تيك توك وجوجل الخاصة به، وسلّمت تقرير استراتيجية نهاية العام عن 6–9 ديسمبر 2026.',
+  role:'ميديا باير — تقارير تيك توك وجوجل واستراتيجية نهاية العام.',
+  steps:['إعداد تقارير إعلانات تيك توك وجوجل','تسليم تقرير استراتيجية نهاية العام عن 6–9 ديسمبر 2026','التوصية بالشحن ورفع الميزانية 20% لكل تخصص، ثم 20% كل 3 أيام طول ما الوضع مستقر'],
+  result:'صرف 2,548.93 ريال جاب 169 عميل · 15.08 ريال للعميل',
+  text:'الليزر النسائي كان أرخص تخصص في السنة بتكلفة 7.15 ريال للعميل.',
+  kpis:[['15.08 ريال','تكلفة العميل'],['169','عميل'],['2,548.93 ريال','الإنفاق · 6–9 ديسمبر 2026']],quote:''}},
+{id:'al-rahimi',img:'./assets/logos/08.webp',gallery:[],cat:'healthcare',year:2026,tags:['TikTok','Snapchat'],
+ en:{client:'Al-Rahimi',title:'Al-Rahimi — TikTok & Snapchat leads',sector:'Clinics & healthcare',platform:'Saudi Arabia · Nov 2026',
+  desc:'Medical centers in Saudi Arabia — TikTok and Snapchat lead campaigns with automatic lead sync to Sheets.',
+  problem:'Dr. Khaled Al-Rahimi Medical Centers in Saudi Arabia. I run their TikTok and Snapchat lead campaigns, with leads synced automatically to Google Sheets.',
+  role:'Media Buyer — TikTok and Snapchat lead campaigns and the lead-to-Sheets automation.',
+  steps:['Ran TikTok and Snapchat lead campaigns in November 2026','Leads synced automatically to Google Sheets','Delivered the November report: 3,807 leads, 674 bookings'],
+  result:'3,807 leads → 674 bookings · 17.7% conversion',
+  text:'3,807 leads became 674 bookings — a 17.7% lead-to-booking rate.',
+  kpis:[['3,807','Leads · Nov 2026'],['674','Bookings'],['17.7%','Lead → booking']],quote:''},
+ ar:{client:'الرحيمي',title:'الرحيمي — ليدز تيك توك وسناب شات',sector:'عيادات ورعاية صحية',platform:'السعودية · نوفمبر 2026',
+  desc:'مراكز طبية في السعودية — حملات ليدز تيك توك وسناب شات مع مزامنة تلقائية لشيت جوجل.',
+  problem:'مراكز الدكتور خالد الرحيمي الطبية في السعودية. بدير حملات الليدز على تيك توك وسناب شات، مع مزامنة تلقائية لليدز على شيت جوجل.',
+  role:'ميديا باير — حملات ليدز تيك توك وسناب شات وأتمتة الليدز لشيت جوجل.',
+  steps:['تشغيل حملات ليدز تيك توك وسناب شات في نوفمبر 2026','مزامنة تلقائية لليدز على شيت جوجل','تسليم تقرير نوفمبر: 3,807 ليد و674 حجز'],
+  result:'3,807 ليد جابوا 674 حجز · نسبة تحويل 17.7%',
+  text:'3,807 ليد اتحولوا لـ 674 حجز — بنسبة تحويل 17.7%.',
+  kpis:[['3,807','ليد · نوفمبر 2026'],['674','حجز'],['17.7%','نسبة التحويل من ليد لحجز']],quote:''}},
+{id:'thanaya',img:'./assets/logos/06.webp',gallery:[],cat:'healthcare',year:2026,tags:['TikTok','Google Ads'],
+ en:{client:'Thanaya',title:'Thanaya — TikTok & Google ads',sector:'Clinics & healthcare',platform:'Saudi Arabia · Nov 2026',
+  desc:'Dental clinics in Saudi Arabia — TikTok and Google ads with monthly reporting.',
+  problem:'Thanaya dental clinics in Saudi Arabia. I produce their TikTok and Google ad reports.',
+  role:'Media Buyer — TikTok and Google reporting.',
+  steps:['Produced the TikTok and Google ad reports','Published the Thanaya reels in December 2026'],
+  result:'Monthly TikTok & Google reporting · November 2026',
+  text:'',
+  kpis:[],quote:''},
+ ar:{client:'ثنايا',title:'ثنايا — إعلانات تيك توك وجوجل',sector:'عيادات ورعاية صحية',platform:'السعودية · نوفمبر 2026',
+  desc:'عيادات أسنان في السعودية — إعلانات تيك توك وجوجل مع تقارير شهرية.',
+  problem:'عيادات ثنايا للأسنان في السعودية. بعمل تقارير إعلانات تيك توك وجوجل الخاصة بها.',
+  role:'ميديا باير — تقارير تيك توك وجوجل.',
+  steps:['إعداد تقارير إعلانات تيك توك وجوجل','نشر ريلز ثنايا في ديسمبر 2026'],
+  result:'تقارير شهرية تيك توك وجوجل · نوفمبر 2026',
+  text:'',
+  kpis:[],quote:''}},
+{id:'talin-beauty-case',img:'./assets/logos/talin-beauty.webp',gallery:['./assets/results/talin-beauty-ads-manager.webp','./assets/results/talin-beauty-orders.webp'],cat:'realestate',year:2025,tags:['Meta'],
+ en:{client:'Talin Beauty',title:'Talin Beauty — Meta sales',sector:'Cosmetics',platform:'Syria & Iraq · Nov 2025',
+  desc:'Hair Growth Oil for men and women, marketed in Syria and Iraq — Meta messaging campaigns.',
+  problem:'Hair Growth Oil is a premium hair care product designed for both men and women. The product is marketed in Syria and Iraq, helping support healthier, stronger, and fuller-looking hair through a carefully selected blend of nourishing ingredients.',
+  role:'Media Buyer — Meta messaging campaigns and creative direction.',
+  steps:['Managed and optimized advertising campaigns across Meta with a monthly ad budget reaching $500','Led the creative direction and video angles for ad creatives and content production'],
+  result:'$64.91 spend → $1,856 sales · ROAS 28.5x',
+  text:'2,466 messaging conversations (Nov 1–22, 2025) and 116 orders in November 2025.',
+  kpis:[['28.5x','ROAS'],['$1,856','Revenue'],['116','Orders']],quote:''},
+ ar:{client:'تالين بيوتي',title:'تالين بيوتي — مبيعات ميتا',sector:'كوزماتك',platform:'سوريا والعراق · نوفمبر 2025',
+  desc:'زيت نمو الشعر للرجال والنساء، يُسوَّق في سوريا والعراق — حملات رسائل ميتا.',
+  problem:'زيت نمو الشعر منتج عناية بالشعر فاخر مصمم للرجال والنساء. يُسوَّق المنتج في سوريا والعراق، ويساعد على شعر أكثر صحة وقوة وكثافة من خلال مزيج مختار بعناية من المكونات المغذية.',
+  role:'ميديا باير — حملات رسائل ميتا والاتجاه الإبداعي.',
+  steps:['إدارة وتحسين الحملات الإعلانية على ميتا بميزانية شهرية تصل إلى 500 دولار','قيادة الاتجاه الإبداعي وزوايا الفيديو للإعلانات وإنتاج المحتوى'],
+  result:'صرف 64.91 دولار وحقق مبيعات 1,856 دولار · ROAS 28.5x',
+  text:'2,466 محادثة رسائل (1–22 نوفمبر 2025) و116 طلب في نوفمبر 2025.',
+  kpis:[['28.5x','العائد على الإنفاق'],['1,856 دولار','الإيرادات'],['116','طلب']],quote:''}}
 ];
+/* ===== HERO TABS: 3 featured results in the intro card ===== */
+const HERO_TABS=[
+{id:'abu-el-khair',tags:['Meta','TikTok'],
+ en:{label:'Abu El Khair',metric:'35.17x',metricLabel:'ROAS',line:'Meta & TikTok · 142,376 EGP spend → 5,008,054 EGP sales in 3 months'},
+ ar:{label:'أبو الخير',metric:'35.17x',metricLabel:'ROAS',line:'ميتا وتيك توك · صرف 142,376 جنيه وحقق مبيعات 5,008,054 جنيه في 3 شهور'}},
+{id:'jarabatcom',tags:['Meta'],
+ en:{label:'Jarabatcom',metric:'30.89x',metricLabel:'ROAS',line:'Meta · 160,000 EGP spend → 5,000,000 EGP sales · Nov 2025 – Mar 2026'},
+ ar:{label:'جراباتكوم',metric:'30.89x',metricLabel:'ROAS',line:'ميتا · صرف 160,000 جنيه وحقق مبيعات 5,000,000 جنيه · نوفمبر 2025 – مارس 2026'}},
+{id:'sumuo',tags:['TikTok','Google Ads'],
+ en:{label:'Sumuo',metric:'15.08 SAR',metricLabel:'Cost per client',line:'TikTok & Google · 2,548.93 SAR spend → 169 clients · 6–9 Dec 2026'},
+ ar:{label:'سمو',metric:'15.08 ريال',metricLabel:'تكلفة العميل',line:'تيك توك وجوجل · صرف 2,548.93 ريال وجاب 169 عميل · 6–9 ديسمبر 2026'}}
+];
+const PROJECT_FILTERS=[{id:'all'},{id:'healthcare'},{id:'fnb'},{id:'ecommerce'},{id:'realestate'}];
+const YEARS_SKILLS=[
+{en:'Platforms',ar:'المنصات',tags:['Meta','TikTok','Snapchat','Google Ads']},
+{en:'Industries',ar:'القطاعات',tags:['Clinics & healthcare','Food & beverage','Fashion','E-commerce']},
+{en:'Tools & automation',ar:'الأدوات والأتمتة',tags:['n8n','Google Sheets','GTM','CAPI']}
+];
+
 /* ===== BRANDS, INDUSTRIES & CAMPAIGN RESULTS =====
    1) Replace [Brand N] / [براند N] with the real brand name.
    2) Put its logo in img (for example 'images/brand-logo.png').
@@ -610,6 +833,36 @@ function openBlog(id){
  requestAnimationFrame(()=>requestAnimationFrame(()=>$$('[data-rev]',pg).forEach(e=>e.classList.add('in'))));
  $('#pgx').onclick=closeProject;
 }
+let activeProjectFilter='all';
+function projInitials(client){const w=client.replace(/[\[\]]/g,'').trim().split(/\s+/);return w.slice(0,2).map(x=>x[0]).join('')}
+function renderHeroTab(i){
+ const t=HERO_TABS[i],c=C[L],body=$('#hero2-tabbody');if(!body||!t)return;
+ $$('.hero2-tab').forEach((b,j)=>b.setAttribute('aria-selected',j===i?'true':'false'));
+ const x=t[L];
+ body.innerHTML=`<div class="hero2-metric"><span class="hero2-num d">${x.metric}</span><span class="hero2-metric-label m">${x.metricLabel}</span></div>
+ <p class="hero2-line">${x.line}</p>
+ <div class="hero2-tags">${t.tags.map(tag=>`<span class="hero2-tag">${tag}</span>`).join('')}</div>
+ <div class="hero2-actions"><button type="button" class="cvb hero2-cv" data-cv>${c.bk.cv}</button><button type="button" class="hero2-case" data-p="${t.id}">${c.pg.caseStudy} ${L==='ar'?'\u2190':'\u2192'}</button></div>`;
+}
+function renderProjects(filter){
+ activeProjectFilter=filter||'all';
+ const list=activeProjectFilter==='all'?PROJECTS:PROJECTS.filter(p=>p.cat===activeProjectFilter);
+ const filtersEl=$('#proj-filters'),grid=$('#proj-grid');if(!filtersEl||!grid)return;
+ const count=id=>id==='all'?PROJECTS.length:PROJECTS.filter(p=>p.cat===id).length;
+ const label=id=>id==='all'?(L==='ar'?'الكل':'All'):(INDUSTRIES.find(x=>x.id===id)||{en:id,ar:id})[L];
+ filtersEl.innerHTML=PROJECT_FILTERS.map(f=>`<button class="proj-filter" type="button" data-pfilter="${f.id}" aria-pressed="${f.id===activeProjectFilter?'true':'false'}">${label(f.id)} \u00b7 ${count(f.id)}</button>`).join('');
+ grid.innerHTML=list.map((p,i)=>{const t=p[L],cat=(INDUSTRIES.find(x=>x.id===p.cat)||{en:p.cat,ar:p.cat})[L];
+  const cover=p.img?`<img src="${p.img}" alt="${t.client} logo" loading="lazy">`:`<span class="proj-initial d">${projInitials(t.client)}</span>`;
+  return `<article class="proj-card" ${rev(i,70)}>
+  <button type="button" class="proj-cover" data-p="${p.id}" aria-label="${C[L].pg.caseStudy}: ${t.title}">${cover}</button>
+  <p class="m proj-meta">${t.client} \u2022 ${p.year} \u2022 ${cat}</p>
+  <h3 class="d"><button type="button" data-p="${p.id}">${t.title}</button></h3>
+  <p class="proj-desc">${t.desc}</p>
+  <p class="proj-metric">${t.result}</p>
+  <div class="proj-tags">${p.tags.map(tag=>`<span class="proj-tag">${tag}</span>`).join('')}</div>
+  <button type="button" class="proj-link" data-p="${p.id}">${C[L].pg.caseStudy} ${L==='ar'?'\u2190':'\u2192'}</button>
+  </article>`}).join('');
+}
 let activeIndustry='healthcare';
 function renderResultBrands(id=activeIndustry){
  activeIndustry=id;const industry=INDUSTRIES.find(x=>x.id===id)||INDUSTRIES[0],list=BRANDS.filter(b=>b.sectorId===industry.id),panel=$('#results-brands');if(!panel)return;
@@ -625,7 +878,7 @@ function openBrandPage(b){
  const t=b[L],c=C[L],pg=$('#pg'),A=L=='ar'?'→':'←';
  pg.innerHTML=`<div class="pgw"><button class="pill pgb" id="pgx"><span>${A} ${c.pg.back}</span></button>
  <div class="brand-detail-head">${brandLogo(b,t)}<div><p class="m">${t.sector} · ${t.platform}</p><h1 class="d">${t.client}</h1></div></div>
- <div class="kp">${t.kpis.map((k,j)=>`<div data-rev style="--d:${j*80}ms"><b class="d">${k[0]}</b><p class="m">${k[1]}</p></div>`).join('')}</div>
+ <div class="kp">${t.kpis.map((k,j)=>`<div data-rev style="--d:${j*80}ms"><b class="d${k[0].length>7?' k-long':''}">${k[0]}</b><p class="m">${k[1]}</p></div>`).join('')}</div>
  <div><p class="m red" style="margin-bottom:12px">${c.rz.platforms}</p><div class="platform-tabs" role="tablist" aria-label="${c.rz.platforms}">${PLATFORMS.map((p,i)=>`<button class="platform-tab" type="button" role="tab" data-platform="${p.id}" aria-selected="${i===0?'true':'false'}">${p[L]}</button>`).join('')}</div></div>
  <div id="brand-campaigns" role="tabpanel"></div>
  <div class="pgg"><div><h3 class="m red">${c.pg.about}</h3><p class="lead">${t.problem}</p></div><div><h3 class="m red">${c.pg.didb}</h3><ol>${t.steps.map(s=>`<li>${s}</li>`).join('')}</ol></div></div>
@@ -640,10 +893,11 @@ function openProject(id){
  const nx=arr[(i+1)%arr.length],pv=arr[(i-1+arr.length)%arr.length];
  const cover=p.img?`<img src="${p.img}" alt="${t.client}">`:`<canvas class="pl" data-k="${i+8}" aria-hidden="true"></canvas>`;
  pg.innerHTML=`<div class="pgw"><button class="pill pgb" id="pgx"><span>${A[0]} ${c.back}</span></button>
-<p class="m red" data-rev>${t.sector} · ${t.platform}</p><h1 class="d pgh" data-rev style="--d:80ms">${t.client}</h1>
+<p class="m red" data-rev>${t.sector} • ${p.year||''} • ${t.client}</p><h1 class="d pgh" data-rev style="--d:80ms">${t.title||t.client}</h1>
+${t.desc?`<p class="lead" data-rev style="--d:120ms">${t.desc}</p>`:''}
 <div class="pgc" data-rev style="--d:160ms">${cover}</div>
-<div class="kp">${t.kpis.map((k,j)=>`<div data-rev style="--d:${j*80}ms"><b class="d">${k[0]}</b><p class="m">${k[1]}</p></div>`).join('')}</div>
-<div class="pgg"><div data-rev><h3 class="m red">${br?c.about:c.problem}</h3><p class="lead">${t.problem}</p></div><div data-rev style="--d:80ms"><h3 class="m red">${br?c.didb:c.did}</h3><ol>${t.steps.map(s=>`<li>${s}</li>`).join('')}</ol></div></div>
+${(t.kpis&&t.kpis.length)?`<div class="kp">${t.kpis.map((k,j)=>`<div data-rev style="--d:${j*80}ms"><b class="d${k[0].length>7?' k-long':''}">${k[0]}</b><p class="m">${k[1]}</p></div>`).join('')}</div>`:''}
+<div class="pgg"><div data-rev><h3 class="m red">${c.problem}</h3><p class="lead">${t.problem}</p>${t.role?`<h3 class="m red" style="margin-top:20px">${c.role}</h3><p class="lead">${t.role}</p>`:''}</div><div data-rev style="--d:80ms"><h3 class="m red">${c.changed}</h3><ol>${t.steps.map(s=>`<li>${s}</li>`).join('')}</ol></div></div>
 <div class="pgr" data-rev><h3 class="m red">${br?c.hl:c.res}</h3><p class="d">${t.result}</p>${t.text?`<p class="lead">${t.text}</p>`:''}</div>
 ${(p.gallery||[]).length?`<div class="gal">${p.gallery.map(g=>`<img src="${g}" alt="" loading="lazy" data-rev>`).join('')}</div>`:''}
 ${t.quote?`<blockquote class="d" data-rev>“${t.quote}”<cite class="m">— ${t.client}</cite></blockquote>`:''}
@@ -706,7 +960,7 @@ function bindForm(){const f=$('#bf');if(!f)return;const c=C[L].bk,g=k=>(SOCIAL.f
  f.onsubmit=e=>{e.preventDefault();window.open(g('whatsapp')+'?text='+encodeURIComponent(txt()),'_blank');$('#bok').textContent=c.ok};
  $('#bem').onclick=()=>{if(!f.reportValidity())return;window.open(g('email')+'&su='+encodeURIComponent(c.sub)+'&body='+encodeURIComponent(txt()),'_blank','noopener')}}
 /* ===== CV: open the public Google Docs CV in a new tab. ===== */
-const PHOTO='';/* your photo: send it to me and I set this */
+const PHOTO='./assets/eslam-portrait-hero.jpg';
 const CV={file:'https://docs.google.com/document/d/13wXSNX1kChgOjoMciRp828UbDem_jNNu/edit?usp=sharing&ouid=100598774403638485140&rtpof=true&sd=true'};
 function getCV(){window.open(CV.file,'_blank','noopener')}
 function openFromHash(){const h=location.hash;if(h.startsWith('#p-'))openProject(h.slice(3))}
@@ -738,18 +992,35 @@ const heroPlatforms=()=>HERO_PLATFORMS.map(([name,file],i)=>`<span class="hero-p
 function tpl(L){const c=C[L];let W;return `
 <nav id="nav"><div class="bar"><a class="logo d" href="#top" aria-label="Top">${c.mono}</a><ul>${c.nav.map(([h,t])=>`<li><a class="pill" href="#${h}" data-h="${h}"><span>${t}</span></a></li>`).join('')}<li><button class="pill" data-cv><span>${c.bk.cvn}</span></button></li><li><button class="pill" id="lang"><span>${L=='en'?'عربي':'EN'}</span></button></li></ul></div></nav>
 <div id="dock">${soc(c)}</div>
-<section class="stage" id="top" style="height:280svh"><div class="pin dark"><canvas id="cH" aria-hidden="true"></canvas><canvas id="cT" aria-hidden="true"></canvas>
-<div class="lock"><p class="m sw">${c.kick}</p><h1 class="d sw nm" style="font-size:min(15vw,calc(88vw/(${c.name.length}*${L=='ar'?.62:.52})))">${c.name}</h1></div>
-<div class="hm m">${c.meta.map((x,i)=>i===1?`<span class="hm-platforms" role="img" aria-label="${x}" ${rev(i)}>${heroPlatforms()}</span>`:`<span ${rev(i)}>${x}</span>`).join('')}</div></div></section>
-<section class="stage" id="mf" style="height:260svh"><div class="pin mfp"><div class="mfw"><div class="phw" data-rev>${PHOTO?`<figure class="ph"><img src="${PHOTO}" alt="${c.name}"></figure>`:`<figure class="ph phf"><b class="d">${c.mono}</b></figure>`}</div><div class="mfc"><h2 class="d mh sw">${c.mh}</h2><div class="mf"><p class="mt">${c.mf}</p><p class="mt top" aria-hidden="true">${c.mf}</p></div></div></div></div></section>
+<section class="hero2 dark" id="top"><div class="hero2-grid">
+<figure class="hero2-photo" data-rev><img src="${PHOTO}" alt="${c.name}"></figure>
+<div class="hero2-main">
+<p class="m hero2-kick" data-rev>${c.kick}</p>
+<h1 class="d hero2-title" data-rev>${c.heroH}</h1>
+<p class="hero2-sub" data-rev>${c.heroSub}</p>
+<div class="hero2-card" data-rev>
+<div class="hero2-card-head"><div class="hero2-tabs" role="tablist">${HERO_TABS.map((t,i)=>`<button class="hero2-tab" type="button" role="tab" data-htab="${i}" aria-selected="${i===0?'true':'false'}">${t[L].label}</button>`).join('')}</div><span class="hero2-badge">● ${c.heroAvail}</span></div>
+<div id="hero2-tabbody"></div>
+<div class="hero2-why"><h2 class="m">${c.mh}</h2><p>${c.mf}</p></div>
+<div class="hero2-stats">${c.stats.map((s,i)=>`<div><b class="d cu" data-n="${STATS[i]}" data-s="${s[1]}">${STATS[i]}${s[1]}</b><p class="m">${s[2]}</p></div>`).join('')}</div>
+</div>
+</div>
+</div>
+<div class="avail-bar" data-rev><span class="avail-dot">●</span><span>${c.heroAvailText}</span></div>
+</section>
 ${(W=`<section class="band logo-wall" id="brand-logos"><h2 class="d big sw">${c.lh}</h2><p class="results-intro">${c.lt}</p><div class="logo-rows">${[0,1,2].map(row=>{const items=LOGO_BRANDS.filter((_,i)=>i%3===row),group=items.map(b=>`<div class="wall-logo" title="${b[L].client} — ${b[L].market} — ${b[L].sector}">${brandLogo(b,b[L],false,true)}<div class="wall-logo-info"><strong>${b[L].client}</strong><span>${b[L].market} · ${b[L].sector}</span></div></div>`).join('');return `<div class="logo-row"><div class="logo-track${row===1?' reverse':''}"><div class="logo-group">${group}</div><div class="logo-group" aria-hidden="true">${group}</div></div></div>`}).join('')}</div></section>
 <section class="stage" id="work" style="height:340svh"><div class="pin rail"><div class="rh"><h2 class="d sw">${c.wh}</h2><p class="m" style="margin-top:10px;color:var(--mut)">${c.wt}</p></div>
 <div class="trk" id="trk">${EXPERIENCE_COMPANIES.map((company,i)=>{const t=company[L];return `<article class="card experience-card" ${rev(i)}>${brandLogo(company,t,false,true)}<h3 class="d">${t.client}</h3><p class="m company-date">${t.date}</p><p class="m" style="color:var(--mut)">${t.work} · ${t.country}</p></article>`}).join('')}</div><div class="meter"><i></i></div></div></section>
 <section class="stage dark" id="rep" style="height:300svh"><div class="pin"><canvas id="cS2" aria-hidden="true"></canvas><div class="jb"><p class="m red">${c.rk}</p><h2 class="d sw">${c.rh}</h2>
 <div class="jline" id="jl2"><svg viewBox="0 0 1000 300" aria-hidden="true"><path class="pv" d="M10 70 C 200 70, 260 250, 400 200 S 650 30, 760 120 S 900 250, 990 240"/><path id="jp2" d="M10 70 C 200 70, 260 250, 400 200 S 650 30, 760 120 S 900 250, 990 240"/></svg>${c.cues.map((x,i)=>`<div class="mn"><i class="jd"></i><span class="ml"><b>0${i+1}</b><em>${x}</em></span></div>`).join('')}<i class="tip" id="tip2"></i></div>
 <div class="chs c4">${c.cues.map((x,i)=>`<div class="ch" ${rev(i)}><p class="m red">0${i+1}</p><h3 class="d">${x}</h3><p>${c.cd[i]}</p></div>`).join('')}</div></div></div></section>
-`,'')}<section class="band"><div class="stats">${c.stats.map((s,i)=>`<div ${rev(i)}><b class="d cu" data-n="${STATS[i]}" data-s="${s[1]}">0</b><p class="m">${s[2]}</p></div>`).join('')}</div></section>
-${W}<section class="band" id="projects" style="padding-top:4vh"><h2 class="d big sw">${c.ph}</h2><p class="results-intro">${c.pt}</p><div class="industry-grid">${INDUSTRIES.map((industry,i)=>`<button class="industry-btn" type="button" data-industry="${industry.id}" aria-pressed="${industry.id===activeIndustry?'true':'false'}" ${rev(i,50)}><span class="num">0${i+1}</span><strong>${industry[L]}</strong><small>${BRANDS.filter(b=>b.sectorId===industry.id).length} ${c.rz.brands}</small></button>`).join('')}</div><div class="results-panel" id="results-brands" aria-live="polite"></div></section>
+`,'')}
+${W}<section class="band" id="projects"><div class="proj-head"><h2 class="d big sw">${c.ph}</h2><div class="proj-filters" id="proj-filters" role="tablist"></div></div><p class="results-intro proj-intro">${c.pt}</p><div class="proj-grid" id="proj-grid"></div></section>
+<section class="band years" id="years"><div class="years-grid">
+<div class="years-left"><h2 class="d big sw">${c.yearsH}</h2><p class="lead" data-rev>${c.yearsP1}</p><p class="lead" data-rev>${c.yearsP2}</p><div class="skill-groups">${YEARS_SKILLS.map((g,i)=>`<div class="skill-group" data-rev style="--d:${i*70}ms"><h3 class="m">${g[L]}</h3><div class="skill-chips">${g.tags.map(tag=>`<span class="skill-chip">${tag}</span>`).join('')}</div></div>`).join('')}</div></div>
+<div class="years-right"><div class="cv-card" data-rev><p class="m" style="color:var(--accent2)">CV</p><p class="cv-name">${c.yearsCv}</p><p class="m cv-meta">${c.yearsCvMeta}</p><button type="button" class="cvb" data-cv>${c.bk.cv}</button></div>
+<ol class="timeline">${EXPERIENCE_COMPANIES.map(co=>{const t=co[L];return `<li data-rev><span class="tl-date m">${t.date}</span><span class="tl-role d">${c.yearsRole}</span><span class="tl-co">${t.client} · ${t.work} · ${t.country}</span></li>`}).join('')}</ol></div>
+</div></section>
 <section class="band blog-section" id="blog"><h2 class="d big sw">${c.blog.title}</h2><p class="results-intro">${c.blog.intro}</p><div class="blog-grid" id="blog-grid"></div></section>
 <section class="band" id="services"><h2 class="d big sw">${c.sh}</h2>${c.sv.map((s,i)=>`<div class="row" ${rev(i,50)}><b class="d" style="font-size:24px">${s[0]}</b><span class="t2">${s[1]}</span><span class="p m">${s[2]}</span></div>`).join('')}</section>
 <section class="band" id="faq" style="padding-top:0"><h2 class="d big sw">${c.fh}</h2>${c.fq.map((q,i)=>`<details ${rev(i,50)}><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('')}</section>
@@ -771,7 +1042,7 @@ function build(){
  try{tb&&tb.dispose&&tb.dispose()}catch(e){}tb=null;tubesOn=false;gctx&&gctx.revert();cancelAnimationFrame(raf);drawGeneration++;ios.forEach(o=>o.disconnect());ios=[];ScrollTrigger.getAll().forEach(t=>t.kill());
  document.documentElement.lang=L;document.documentElement.dir=L=='ar'?'rtl':'ltr';
  $('#app').innerHTML=tpl(L);$('#lang').onclick=()=>{L=L=='en'?'ar':'en';build();scrollTo(0,0)};
- words();plates();bindForm();renderResultBrands();renderBlog();
+ words();plates();bindForm();renderBlog();renderHeroTab(0);renderProjects('all');
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
  $$('[data-rev],.sw').forEach(e=>io.observe(e));ios.push(io);
  /* safe init: fonts + short delay, then measure (works even when RAF is throttled) */
@@ -801,10 +1072,6 @@ function init(){
  gctx=gsap.context(()=>{
   const R=document.documentElement.style,set=(k,v)=>R.setProperty(k,v);
   const st=(sel,fn)=>ScrollTrigger.create({trigger:sel,start:'top top',end:'bottom bottom',onUpdate:s=>fn(s.progress),onRefresh:s=>fn(s.progress)});
-  /* hero: three independent variables */
-  st('#top',p=>{set('--hty',-90*p+'px');set('--hts',1-.26*p);set('--hta',cl(1-p*1.25))});
-  /* manifesto */
-  st('#mf',p=>{set('--mw',cl((p-.1)/.7)*100+'%');set('--ms',1+.05*p)});
   /* rail: translate by exact overflow width */
   let ov=0;const meas=()=>{const t=$('#trk');ov=RM?0:Math.max(0,t.scrollWidth-innerWidth)};meas();
   ScrollTrigger.addEventListener('refreshInit',meas);
@@ -855,7 +1122,8 @@ applyAdminCollections();applyPalette(Object.assign({},PALETTES[PALETTE],ADMIN_ST
 addEventListener('hashchange',openFromHash);
 addEventListener('keydown',e=>{if(e.key=='Escape'){if(document.querySelector('.shot-lb'))closeShot();else closeProject()}});
 document.addEventListener('click',e=>{
- const industry=e.target.closest('[data-industry]');if(industry){renderResultBrands(industry.dataset.industry);return}
+ const htab=e.target.closest('[data-htab]');if(htab){renderHeroTab(+htab.dataset.htab);return}
+ const pf=e.target.closest('[data-pfilter]');if(pf){renderProjects(pf.dataset.pfilter);return}
  const platform=e.target.closest('[data-platform]');if(platform){const b=BRANDS.find(x=>x.id===$('#pg').dataset.brand);if(b)renderBrandCampaigns(b,platform.dataset.platform);return}
  const post=e.target.closest('[data-blog]');if(post){openBlog(post.dataset.blog);return}
  const v=e.target.closest('[data-cv]');if(v){getCV(v);return}const a=e.target.closest('[data-p]');if(!a)return;e.preventDefault();openProject(a.dataset.p)
