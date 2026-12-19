@@ -800,6 +800,24 @@ Object.assign(BRANDS.find(b=>b.id==='b9'),{id:'al-momiz-store',sectorId:'ecommer
   result:'3,362 دولار مبيعات من 565 دولار صرف — عائد 5.9x في أكتوبر',
   text:'علامة عراقية للأحذية متخصصة في الأحذية الرياضية والكاجوال للرجال والنساء. تقدم أحذية أنيقة ومريحة وبأسعار مناسبة تناسب مختلف الفئات العمرية وأنماط الحياة والاحتياجات اليومية مع الحفاظ على الجودة وأحدث الصيحات.',
   kpis:[['5.9x','العائد على الإنفاق الإعلاني'],['$3,362','المبيعات'],['221','الطلبات']],quote:''}});
+/* ===== REAL RESULT: Luxury Mariana (added 2026-12-19 — November 2025 data from user screenshots; reach uses Ads Manager 88,896, not table typo 888,936) ===== */
+Object.assign(BRANDS.find(b=>b.id==='b5'),{id:'luxury-mariana',sectorId:'fashion',img:'./assets/logos/01.webp',site:'',
+ campaigns:{meta:[
+  {img:'./assets/results/luxury-mariana-ads-manager.webp',en:{title:'Meta messaging campaign — November 2025',result:'1,002 messaging conversations at $0.13 per conversation'},ar:{title:'حملة رسائل ميتا — نوفمبر 2025',result:'1,002 محادثة رسائل بتكلفة 0.13 دولار للمحادثة'}},
+  {img:'./assets/results/luxury-mariana-results-table.webp',en:{title:'Campaign results — November 2025',result:'156,437 impressions and 88,896 reach from $128.40 in ad spend'},ar:{title:'نتائج الحملة — نوفمبر 2025',result:'156,437 ظهور و88,896 وصول من صرف 128.40 دولار'}}],
+  tiktok:[],google:[],snapchat:[]},
+ en:{client:'Luxury Mariana',sector:'Fashion',platform:'Iraq · Nov 2025',
+  problem:'Luxury Mariana is a fashion brand in the Iraqi market. The campaign focused on generating messaging conversations and reaching a broad audience at an efficient cost.',
+  steps:['Managed the Meta messaging campaign for the Iraqi market','Generated 1,002 messaging conversations at $0.13 per conversation','Reached 88,896 people with 156,437 impressions and 40 post comments'],
+  result:'1,002 messages from $128.40 in ad spend — $0.13 per message',
+  text:'Luxury Mariana is a fashion brand in the Iraqi market, promoted through Meta messaging campaigns focused on customer conversations and efficient reach.',
+  kpis:[['1,002','Messages'],['$0.13','Cost per message'],['88,896','Reach']],quote:''},
+ ar:{client:'لاكشرى مارينا',sector:'ملابس',platform:'العراق · نوفمبر 2025',
+  problem:'لاكشرى مارينا براند ملابس في السوق العراقي. الحملة ركزت على توليد محادثات رسائل والوصول لجمهور واسع بتكلفة فعالة.',
+  steps:['إدارة حملة رسائل ميتا للسوق العراقي','تحقيق 1,002 محادثة رسائل بتكلفة 0.13 دولار للمحادثة','الوصول إلى 88,896 شخص مع 156,437 ظهور و40 تعليق'],
+  result:'1,002 رسالة من صرف 128.40 دولار — 0.13 دولار للرسالة',
+  text:'لاكشرى مارينا براند ملابس في السوق العراقي، تم الترويج له بحملات رسائل ميتا تركز على محادثات العملاء والوصول الفعال.',
+  kpis:[['1,002','الرسائل'],['$0.13','تكلفة الرسالة'],['88,896','الوصول']],quote:''}});
 function brandLogo(b,t,small=false,eager=false){return `<div class="brand-logo${small?' small':''}">${b.img?`<img src="${b.img}" alt="${t.client} logo" loading="${eager||b.img.startsWith('data:')?'eager':'lazy'}">`:`<span class="brand-initial d" aria-hidden="true">${t.client.replace(/[\[\]]/g,'').trim().split(/\s+/).map(w=>w[0]).join('').slice(0,2)}</span>`}</div>`}
 /* ===== REAL BRAND LOGOS: update market names between the brackets when confirmed ===== */
 const LOGO_PATH='./assets/logos/';
