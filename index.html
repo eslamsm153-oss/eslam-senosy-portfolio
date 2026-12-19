@@ -818,6 +818,26 @@ Object.assign(BRANDS.find(b=>b.id==='b5'),{id:'luxury-mariana',sectorId:'fashion
   result:'1,002 رسالة من صرف 128.40 دولار — 0.13 دولار للرسالة',
   text:'لاكشرى مارينا براند ملابس في السوق العراقي، تم الترويج له بحملات رسائل ميتا تركز على محادثات العملاء والوصول الفعال.',
   kpis:[['1,002','الرسائل'],['$0.13','تكلفة الرسالة'],['88,896','الوصول']],quote:''}});
+/* ===== REAL RESULT: Thanaya Clinics (added 2026-12-19 — November 2026 report; spend, leads and booking rate by specialty) ===== */
+Object.assign(BRANDS.find(b=>b.id==='b1'),{id:'thanaya-clinics',sectorId:'healthcare',img:'./assets/logos/06.webp',site:'',
+ campaigns:{meta:[],tiktok:[
+  {img:'',en:{title:'Dental implants — November 2026',result:'SAR 9,509.31 spend · 280 leads · 56 bookings · 20.0% booking rate'},ar:{title:'زراعة الأسنان — نوفمبر 2026',result:'صرف 9,509.31 ريال · 280 ليد · 56 حجز · نسبة حجز 20.0%'}},
+  {img:'',en:{title:'Dental prosthetics — November 2026',result:'SAR 8,056.90 spend · 109 leads · 19 bookings · 17.4% booking rate'},ar:{title:'تركيبات الأسنان — نوفمبر 2026',result:'صرف 8,056.90 ريال · 109 ليد · 19 حجز · نسبة حجز 17.4%'}},
+  {img:'',en:{title:'Hollywood smile — November 2026',result:'105 leads · 18 bookings · 17.1% booking rate'},ar:{title:'ابتسامة هوليود — نوفمبر 2026',result:'105 ليد · 18 حجز · نسبة حجز 17.1%'}},
+  {img:'',en:{title:'Orthodontics — November 2026',result:'SAR 7,065.44 spend · 145 leads · 11 bookings · 7.6% booking rate'},ar:{title:'تقويم الأسنان — نوفمبر 2026',result:'صرف 7,065.44 ريال · 145 ليد · 11 حجز · نسبة حجز 7.6%'}}],
+  google:[],snapchat:[]},
+ en:{client:'Thanaya Clinics',sector:'Dental Care',platform:'Saudi Arabia · Nov 2026',
+  problem:'Thanaya dental clinics in Saudi Arabia. November performance was measured by specialty, connecting TikTok spend with sheet leads and confirmed bookings.',
+  steps:['Dental implants: SAR 9,509.31 spend, 280 leads, 56 bookings, 20.0% booking rate','Dental prosthetics: SAR 8,056.90 spend, 109 leads, 19 bookings, 17.4% booking rate','Hollywood smile: 105 leads, 18 bookings, 17.1% booking rate','Orthodontics: SAR 7,065.44 spend, 145 leads, 11 bookings, 7.6% booking rate'],
+  result:'104 bookings from 639 leads — 16.3% booking rate in November 2026',
+  text:'Thanaya dental clinics in Saudi Arabia, with November 2026 results measured by specialty from TikTok spend through leads to confirmed bookings.',
+  kpis:[['SAR 24,631.65','TikTok spend'],['639','Leads'],['16.3%','Booking rate']],quote:''},
+ ar:{client:'عيادات ثنايا',sector:'طب الأسنان',platform:'السعودية · نوفمبر 2026',
+  problem:'عيادات ثنايا للأسنان في السعودية. تم قياس أداء نوفمبر حسب التخصص بربط صرف تيك توك بعدد الليدز والحجوزات المؤكدة.',
+  steps:['زراعة الأسنان: صرف 9,509.31 ريال و280 ليد و56 حجز ونسبة حجز 20.0%','تركيبات الأسنان: صرف 8,056.90 ريال و109 ليد و19 حجز ونسبة حجز 17.4%','ابتسامة هوليود: 105 ليد و18 حجز ونسبة حجز 17.1%','تقويم الأسنان: صرف 7,065.44 ريال و145 ليد و11 حجز ونسبة حجز 7.6%'],
+  result:'104 حجز من 639 ليد — نسبة حجز 16.3% في نوفمبر 2026',
+  text:'عيادات ثنايا للأسنان في السعودية، مع قياس نتائج نوفمبر 2026 حسب التخصص من صرف تيك توك لعدد الليدز والحجوزات المؤكدة.',
+  kpis:[['24,631.65 ريال','صرف تيك توك'],['639','الليدز'],['16.3%','نسبة الحجز']],quote:''}});
 function brandLogo(b,t,small=false,eager=false){return `<div class="brand-logo${small?' small':''}">${b.img?`<img src="${b.img}" alt="${t.client} logo" loading="${eager||b.img.startsWith('data:')?'eager':'lazy'}">`:`<span class="brand-initial d" aria-hidden="true">${t.client.replace(/[\[\]]/g,'').trim().split(/\s+/).map(w=>w[0]).join('').slice(0,2)}</span>`}</div>`}
 /* ===== REAL BRAND LOGOS: update market names between the brackets when confirmed ===== */
 const LOGO_PATH='./assets/logos/';
