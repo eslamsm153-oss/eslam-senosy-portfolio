@@ -838,6 +838,24 @@ Object.assign(BRANDS.find(b=>b.id==='b1'),{id:'thanaya-clinics',sectorId:'health
   result:'104 حجز من 639 ليد — نسبة حجز 16.3% في نوفمبر 2026',
   text:'عيادات ثنايا للأسنان في السعودية، مع قياس نتائج نوفمبر 2026 حسب التخصص من صرف تيك توك لعدد الليدز والحجوزات المؤكدة.',
   kpis:[['24,631.65 ريال','صرف تيك توك'],['639','الليدز'],['16.3%','نسبة الحجز']],quote:''}});
+/* ===== REAL RESULT: Babylane (added 2026-12-19 — user story and delivery chart; deleted opening line omitted) ===== */
+Object.assign(BRANDS.find(b=>b.id==='b6'),{id:'babylane',sectorId:'fashion',img:'./assets/logos/22.webp',site:'',
+ campaigns:{meta:[
+  {img:'./assets/results/babylane-delivery-results.webp',en:{title:'Meta and website campaigns — 15 August to 15 September',result:'EGP 30,000 spend in 30 days · campaigns stopped after 25 days because stock ran out'},ar:{title:'حملات ميتا والويب سايت — 15 أغسطس إلى 15 سبتمبر',result:'صرف 30 ألف جنيه خلال 30 يوم · الحملات وقفت بعد 25 يوم بسبب نفاد الستوك'}},
+  {img:'',en:{title:'Delivery results by governorate',result:'Cairo 39 · Giza 29 · Sharqia 15 · 66.47% delivered shipments'},ar:{title:'نتائج الشحن حسب المحافظة',result:'القاهرة 39 · الجيزة 29 · الشرقية 15 · الشحنات المسلمة 66.47%'}}],
+  tiktok:[],google:[],snapchat:[]},
+ en:{client:'Babylane',sector:'Kids Fashion',platform:'Egypt · 15 Aug – 15 Sep',
+  problem:'A kids fashion brand less than one year old. The shipment was delayed by the war and reached Egypt in August, with prices about 25% higher than competitors. The budget was only EGP 30,000, with no designer or content team and limited-quality AI images and videos as creatives.',
+  steps:['Launched Meta and website campaigns from 15 August to 15 September','Spent EGP 30,000 over 30 days','The client asked to stop the campaigns after 25 days because stock ran out','Top governorates: Cairo 39, Giza 29 and Sharqia 15','Delivered shipments 66.47%, in progress 25.15%, delivered returns 8.38%'],
+  result:'Stock ran out after 25 days on an EGP 30,000 budget',
+  text:'Babylane is an Egyptian kids fashion brand less than one year old. Its shipment was delayed by the war and reached Egypt in August, priced about 25% above competitors. With only EGP 30,000, no designer or content team, and limited-quality AI creatives, Meta and website campaigns launched from 15 August to 15 September. After 25 days, the client asked to stop because stock had run out. It was a difficult case, and the result came by God’s grace first and last.',
+  kpis:[['EGP 30,000','Ad spend'],['25 days','Until stock ran out'],['66.47%','Delivered shipments']],quote:''},
+ ar:{client:'Babylane',sector:'ملابس أطفال',platform:'مصر · 15 أغسطس – 15 سبتمبر',
+  problem:'براند ملابس أطفال عمره أقل من سنة. الشحنة اتأخرت بسبب أحداث الحرب ووصلت مصر في أغسطس، والسعر كان أعلى من المنافسين بحوالي 25%. الميزانية كانت 30 ألف جنيه بس، ومفيش ديزاينر ولا فريق محتوى، والكرياتيفز كانت صور وفيديوهات ذكاء اصطناعي بجودة محدودة.',
+  steps:['إطلاق حملات ميتا والويب سايت من 15 أغسطس لحد 15 سبتمبر','صرف 30 ألف جنيه خلال 30 يوم','العميل طلب إيقاف الحملات بعد 25 يوم بسبب نفاد الستوك','أعلى المحافظات: القاهرة 39 والجيزة 29 والشرقية 15','الشحنات المسلمة 66.47% وقيد التشغيل 25.15% ومرتجعات مسلمة 8.38%'],
+  result:'نفاد الستوك بعد 25 يوم بميزانية 30 ألف جنيه',
+  text:'براند ملابس أطفال عمره أقل من سنة. الشحنة اتأخرت بسبب أحداث الحرب ووصلت مصر في أغسطس، والسعر كان أعلى من المنافسين بحوالي 25%. الميزانية كانت 30 ألف جنيه بس، ومفيش ديزاينر ولا فريق محتوى، والكرياتيفز كانت صور وفيديوهات ذكاء اصطناعي بجودة محدودة. أطلقنا الحملات على ميتا والويب سايت من 15 أغسطس لحد 15 سبتمبر، وبعد 25 يوم العميل طلب إيقافها بسبب نفاد الستوك. كانت حالة صعبة، لكن النتيجة حصلت بفضل توفيق ربنا أولا وآخرا.',
+  kpis:[['30 ألف جنيه','الصرف'],['25 يوم','لحد نفاد الستوك'],['66.47%','الشحنات المسلمة']],quote:''}});
 function brandLogo(b,t,small=false,eager=false){return `<div class="brand-logo${small?' small':''}">${b.img?`<img src="${b.img}" alt="${t.client} logo" loading="${eager||b.img.startsWith('data:')?'eager':'lazy'}">`:`<span class="brand-initial d" aria-hidden="true">${t.client.replace(/[\[\]]/g,'').trim().split(/\s+/).map(w=>w[0]).join('').slice(0,2)}</span>`}</div>`}
 /* ===== REAL BRAND LOGOS: update market names between the brackets when confirmed ===== */
 const LOGO_PATH='./assets/logos/';
