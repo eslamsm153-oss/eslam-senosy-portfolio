@@ -1247,12 +1247,14 @@ x.fillStyle=PAL.red;x.beginPath();x.arc(290,y(29),6,0,7);x.fill()})}
 
 
 function initExperienceTimeline(){
- const tl=$('#exp-tl');if(!tl)return;const items=$$('.exp-item',tl),orb=document.createElement('i');orb.className='exp-orb';tl.appendChild(orb);
- const update=()=>{const ref=innerHeight*.65,r=tl.getBoundingClientRect(),p=RM?1:Math.max(0,Math.min(1,(ref-r.top-8)/Math.max(1,r.height-16)));tl.style.setProperty('--p',p);orb.style.top=(8+(r.height-16)*p)+'px';orb.style.opacity=(!RM&&p>0&&p<1)?1:0;items.forEach(it=>{if((RM||$('.exp-dot',it).getBoundingClientRect().top<ref)&&!it.classList.contains('in')){it.classList.add('in');setTimeout(()=>it.classList.add('done'),1100)}})};
- addEventListener('scroll',update,{passive:true});addEventListener('resize',update);update();
- items.forEach(it=>{const card=$('.exp-card',it);card.addEventListener('mousemove',e=>{const b=card.getBoundingClientRect();card.style.setProperty('--ry',(((e.clientX-b.left)/b.width-.5)*14)+'deg');card.style.setProperty('--rx',(-((e.clientY-b.top)/b.height-.5)*14)+'deg')});card.addEventListener('mouseleave',()=>{card.style.setProperty('--rx','0deg');card.style.setProperty('--ry','0deg')})});
+ const tl=$('#exp-tl');if(!tl)return;const svg=$('.exp-path',tl),track=$('.exp-track',tl),fill=$('.exp-fill',tl),orb=$('.exp-orb',tl),grad=$('#expGrad',tl),items=$$('.exp-item',tl);
+ let L=0,ys=[],samples=[],tick=false;const N=500;
+ const lenAt=y=>{if(!samples.length||y<=samples[0])return 0;if(y>=samples[N])return L;let lo=0,hi=N;while(hi-lo>1){const m=(lo+hi)>>1;if(samples[m]<y)lo=m;else hi=m}return L*hi/N};
+ const update=()=>{tick=false;const cur=innerHeight*.65-tl.getBoundingClientRect().top,len=RM?L:lenAt(cur);fill.style.strokeDashoffset=L-len;const pt=fill.getPointAtLength(len);orb.setAttribute('cx',pt.x);orb.setAttribute('cy',pt.y);orb.style.opacity=(!RM&&len>1&&len<L-1)?1:0;items.forEach((it,i)=>{if(RM||ys[i]<=cur)it.classList.add('in')})};
+ const buildPath=()=>{const mob=matchMedia('(max-width:720px)').matches,W=tl.clientWidth,H=tl.clientHeight,cx=mob?19:W/2,A=mob?10:30;svg.setAttribute('width',W);svg.setAttribute('height',H);ys=items.map(it=>{const d=$('.exp-dot',it);return it.offsetTop+d.offsetTop+d.offsetHeight/2});const y0=ys[0]-40,y1=ys[ys.length-1];let d='M'+cx+' '+y0+' L'+cx+' '+ys[0];for(let i=0;i<ys.length-1;i++){const a=ys[i],b=ys[i+1],h=b-a,sg=i%2?-1:1;d+=' C'+(cx+A*sg)+' '+(a+h*.3)+' '+(cx-A*sg)+' '+(a+h*.7)+' '+cx+' '+b}track.setAttribute('d',d);fill.setAttribute('d',d);L=fill.getTotalLength();fill.style.strokeDasharray=L;grad.setAttribute('y1',y0);grad.setAttribute('y2',y1);samples=[];for(let k=0;k<=N;k++)samples.push(fill.getPointAtLength(L*k/N).y);update()};
+ const req=()=>{if(!tick){tick=true;requestAnimationFrame(update)}};
+ addEventListener('scroll',req,{passive:true});addEventListener('resize',buildPath);if(window.ResizeObserver)new ResizeObserver(buildPath).observe(tl);buildPath();
 }
-
 function build(){
  try{tb&&tb.dispose&&tb.dispose()}catch(e){}tb=null;tubesOn=false;gctx&&gctx.revert();cancelAnimationFrame(raf);drawGeneration++;ios.forEach(o=>o.disconnect());ios=[];ScrollTrigger.getAll().forEach(t=>t.kill());
  document.documentElement.lang=L;document.documentElement.dir=L=='ar'?'rtl':'ltr';
