@@ -856,6 +856,25 @@ Object.assign(BRANDS.find(b=>b.id==='b6'),{id:'babylane',sectorId:'fashion',img:
   result:'نفاد الستوك بعد 25 يوم بميزانية 30 ألف جنيه',
   text:'براند ملابس أطفال عمره أقل من سنة. الشحنة اتأخرت بسبب أحداث الحرب ووصلت مصر في أغسطس، والسعر كان أعلى من المنافسين بحوالي 25%. الميزانية كانت 30 ألف جنيه بس، ومفيش ديزاينر ولا فريق محتوى، والكرياتيفز كانت صور وفيديوهات ذكاء اصطناعي بجودة محدودة. أطلقنا الحملات على ميتا والويب سايت من 15 أغسطس لحد 15 سبتمبر، وبعد 25 يوم العميل طلب إيقافها بسبب نفاد الستوك. كانت حالة صعبة، لكن النتيجة حصلت بفضل توفيق ربنا أولا وآخرا.',
   kpis:[['30 ألف جنيه','الصرف'],['25 يوم','لحد نفاد الستوك'],['66.47%','الشحنات المسلمة']],quote:''}});
+/* ===== REAL RESULT: Mohamadia Medical Center (added 2026-12-19 — user brief, role, results and Meta/Google screenshots) ===== */
+Object.assign(BRANDS.find(b=>b.id==='b2'),{id:'mohamadia-medical-center',sectorId:'healthcare',img:'./assets/logos/11.webp',site:'',
+ campaigns:{meta:[
+  {img:'./assets/results/mohamadia-meta.webp',en:{title:'Meta campaigns — 1 April to 22 May 2026',result:'SAR 20,277.49 spend · 4,525,525 impressions · 1,055,191 reach · 5,125 total messaging conversations'},ar:{title:'حملات ميتا — 1 أبريل إلى 22 مايو 2026',result:'صرف 20,277.49 ريال · 4,525,525 ظهور · 1,055,191 وصول · 5,125 محادثة رسائل إجمالية'}}],
+  tiktok:[],google:[
+  {img:'./assets/results/mohamadia-google.webp',en:{title:'Google campaigns — 8 to 22 May 2026',result:'SAR 1,780.45 cost · 2,335 clicks · 78,255 impressions · 1,073 direction requests · 346 contacts'},ar:{title:'حملات جوجل — 8 إلى 22 مايو 2026',result:'تكلفة 1,780.45 ريال · 2,335 نقرة · 78,255 ظهور · 1,073 طلب اتجاهات · 346 تواصل'}}],
+  snapchat:[]},
+ en:{client:'Mohamadia Medical Center',sector:'Healthcare',platform:'Saudi Arabia',
+  problem:'A Saudi medical center providing a wide range of healthcare services including dental care, dermatology, laser treatments, cosmetic procedures, general medicine, pediatrics, gynecology, laboratory tests, and radiology services.',
+  steps:['Managed advertising campaigns across Meta, TikTok, Snapchat, and Google platforms','Coordinated with the sales team to follow up on daily bookings, monitor customer responses, and improve communication quality','Collaborated with the media team, including content creators, graphic designers, video editors, and social media specialists, to ensure the production of high-performing content that increases bookings','Led the creative direction and video angles for ad creatives and content production'],
+  result:'Income up 30% in the first month · 180 confirmed bookings and more than 4,000 qualified leads in 45 days',
+  text:'A Saudi medical center providing dental care, dermatology, laser treatments, cosmetic procedures, general medicine, pediatrics, gynecology, laboratory tests, and radiology services. The complex income increased by 30% during the first month, with 180 confirmed bookings within 45 days and more than 4,000 qualified leads from SAR 40,000 in ad spend over 45 days.',
+  kpis:[['+30%','Income in first month'],['180','Confirmed bookings'],['4,000+','Qualified leads']],quote:''},
+ ar:{client:'مجمع المحمدية الطبي',sector:'رعاية صحية',platform:'السعودية',
+  problem:'مجمع طبي سعودي يقدم مجموعة واسعة من خدمات الرعاية الصحية تشمل طب الأسنان والجلدية وعلاجات الليزر والإجراءات التجميلية والطب العام وطب الأطفال والنساء والتحاليل الطبية والأشعة.',
+  steps:['إدارة الحملات الإعلانية على منصات ميتا وتيك توك وسناب شات وجوجل','التنسيق مع فريق المبيعات لمتابعة الحجوزات اليومية ومراقبة ردود العملاء وتحسين جودة التواصل','التعاون مع فريق الميديا من صناع المحتوى ومصممي الجرافيك ومحرري الفيديو ومتخصصي السوشيال ميديا لضمان إنتاج محتوى عالي الأداء يزيد الحجوزات','قيادة الاتجاه الإبداعي وزوايا الفيديو للإعلانات وإنتاج المحتوى'],
+  result:'زيادة الدخل 30% في أول شهر · 180 حجز مؤكد وأكتر من 4000 ليد مؤهل خلال 45 يوم',
+  text:'مجمع طبي سعودي يقدم خدمات طب الأسنان والجلدية وعلاجات الليزر والإجراءات التجميلية والطب العام وطب الأطفال والنساء والتحاليل الطبية والأشعة. زاد دخل المجمع 30% خلال أول شهر، مع تحقيق 180 حجز مؤكد خلال 45 يوم وأكتر من 4000 ليد مؤهل بصرف 40 ألف ريال خلال 45 يوم.',
+  kpis:[['+30%','الدخل في أول شهر'],['180','حجز مؤكد'],['4000+','ليد مؤهل']],quote:''}});
 function brandLogo(b,t,small=false,eager=false){return `<div class="brand-logo${small?' small':''}">${b.img?`<img src="${b.img}" alt="${t.client} logo" loading="${eager||b.img.startsWith('data:')?'eager':'lazy'}">`:`<span class="brand-initial d" aria-hidden="true">${t.client.replace(/[\[\]]/g,'').trim().split(/\s+/).map(w=>w[0]).join('').slice(0,2)}</span>`}</div>`}
 /* ===== REAL BRAND LOGOS: update market names between the brackets when confirmed ===== */
 const LOGO_PATH='./assets/logos/';
