@@ -1177,7 +1177,7 @@ function bindForm(){const f=$('#bf');if(!f)return;const c=C[L].bk,g=k=>(SOCIAL.f
  f.onsubmit=e=>{e.preventDefault();window.open(g('whatsapp')+'?text='+encodeURIComponent(txt()),'_blank');$('#bok').textContent=c.ok};
  $('#bem').onclick=()=>{if(!f.reportValidity())return;window.open(g('email')+'&su='+encodeURIComponent(c.sub)+'&body='+encodeURIComponent(txt()),'_blank','noopener')}}
 /* ===== CV: open the public Google Docs CV in a new tab. ===== */
-const PHOTO='./assets/eslam-portrait-hero.jpg';
+const PHOTO='./assets/eslam-portrait-suit.webp';
 const CV={file:'https://docs.google.com/document/d/13wXSNX1kChgOjoMciRp828UbDem_jNNu/edit?usp=sharing&ouid=100598774403638485140&rtpof=true&sd=true'};
 function getCV(){window.open(CV.file,'_blank','noopener')}
 function openFromHash(){const h=location.hash;if(h.startsWith('#p-'))openProject(h.slice(3))}
