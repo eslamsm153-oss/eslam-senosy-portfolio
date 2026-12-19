@@ -1215,7 +1215,6 @@ function tpl(L){const c=C[L];let W;return `
 <h1 class="d hero2-title" data-rev>${c.heroH}</h1>
 <p class="hero2-sub" data-rev>${c.heroSub}</p>
 <div class="hero2-card" data-rev>
-<div class="hero2-card-head"><span class="hero2-badge">● ${c.heroAvail}</span></div>
 <div class="hero2-actions"><button type="button" class="cvb hero2-cv" data-cv>↓ ${c.bk.cv}</button><a class="cvb hero2-portfolio" href="./assets/portfolio.pdf" download>↓ ${L=='ar'?'تحميل البورتفوليو':'DOWNLOAD MY PORTFOLIO'}</a></div>
 <div class="hero2-why"><h2 class="m">${c.mh}</h2><p>${c.mf}</p></div>
 <div class="hero2-stats">${c.stats.map((s,i)=>`<div><b class="d cu" data-n="${STATS[i]}" data-s="${s[1]}">${STATS[i]}${s[1]}</b><p class="m">${s[2]}</p></div>`).join('')}</div>
