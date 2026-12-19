@@ -361,7 +361,7 @@ footer{background:radial-gradient(circle at 85% 20%,color-mix(in srgb,var(--red)
 .hero2-cv{color:#fff;border-color:#8a1a3a;background:#8a1a3a}
 .hero2-cv:hover{background:#6e142e;border-color:#6e142e;color:#fff}
 .hero2-case{border:0;background:transparent;color:var(--accent2);font:700 13px Inter,Cairo,sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;padding:10px 4px}
-.hero2-case:hover{text-decoration:underline}
+.hero2-case:hover{text-decoration:underline}.hero2-portfolio{text-decoration:none;color:var(--accent2);border-color:var(--accent2);background:transparent}.hero2-portfolio:hover{background:var(--accent2);color:#04202b}
 .hero2-why{border-top:1px solid rgba(255,255,255,.14);padding-top:18px;display:grid;gap:10px}
 .hero2-why h2{color:var(--accent2);font-size:clamp(24px,2.6vw,34px);line-height:1.2;letter-spacing:.04em}
 .hero2-why p{color:rgba(244,250,252,.82);line-height:2.05;font-size:15px}
@@ -1215,8 +1215,8 @@ function tpl(L){const c=C[L];let W;return `
 <h1 class="d hero2-title" data-rev>${c.heroH}</h1>
 <p class="hero2-sub" data-rev>${c.heroSub}</p>
 <div class="hero2-card" data-rev>
-<div class="hero2-card-head"><div class="hero2-tabs" role="tablist">${HERO_TABS.map((t,i)=>`<button class="hero2-tab" type="button" role="tab" data-htab="${i}" aria-selected="${i===0?'true':'false'}">${t[L].label}</button>`).join('')}</div><span class="hero2-badge">● ${c.heroAvail}</span></div>
-<div id="hero2-tabbody"></div>
+<div class="hero2-card-head"><span class="hero2-badge">● ${c.heroAvail}</span></div>
+<div class="hero2-actions"><button type="button" class="cvb hero2-cv" data-cv>↓ ${c.bk.cv}</button><a class="cvb hero2-portfolio" href="./assets/portfolio.pdf" download>↓ ${L=='ar'?'تحميل البورتفوليو':'DOWNLOAD MY PORTFOLIO'}</a></div>
 <div class="hero2-why"><h2 class="m">${c.mh}</h2><p>${c.mf}</p></div>
 <div class="hero2-stats">${c.stats.map((s,i)=>`<div><b class="d cu" data-n="${STATS[i]}" data-s="${s[1]}">${STATS[i]}${s[1]}</b><p class="m">${s[2]}</p></div>`).join('')}</div>
 </div>
