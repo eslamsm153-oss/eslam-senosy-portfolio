@@ -369,7 +369,7 @@ footer{background:radial-gradient(circle at 85% 20%,color-mix(in srgb,var(--red)
 .hero2-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;border-top:1px solid rgba(255,255,255,.14);padding-top:18px}
 .hero2-stats b{display:block;font-size:clamp(30px,3.6vw,52px);color:#fff}
 .hero2-stats p{color:rgba(244,250,252,.62);font-weight:700}
-.avail-bar{max-width:1280px;margin:34px auto 0;display:flex;gap:12px;align-items:center;border:1px solid rgba(255,255,255,.16);border-radius:99px;padding:14px 22px;background:rgba(255,255,255,.05);color:rgba(244,250,252,.85)}
+.avail-bar{max-width:1280px;margin:26px auto 0;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:16px 22px;color:rgba(244,250,252,.9);font-weight:800}
 .avail-dot{color:var(--accent2)}
 /* projects */
 .proj-head{display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:24px}.proj-intro{margin-top:0}
@@ -474,7 +474,7 @@ meta:['2 years','Google Ads · Meta · TikTok · Snapchat · Shopify','Egypt · 
 heroH:'I don’t just run ads. <span class="hl-t hero-scale-line">I scale businesses.</span>',
 heroSub:'I help ambitious brands grow through data-driven media buying, creative testing and conversion-focused advertising strategies.',
 heroAvail:'Available for new clients',
-heroAvailText:'Eslam Senosy Mahmoud · Media Buyer · Egypt & GCC',
+heroAvailText:'Eslam Senosy Mahmoud',heroRoleText:'Media Buyer · Egypt & GCC',
 yearsH:'Two years of turning ad spend into sales.',
 yearsP1:'I’m a media buyer who cares about the first pound you spend on ads. I’ve managed and scaled performance campaigns for clinics, stores and brands across Egypt, the Gulf, Iraq and Syria — turning spend into sales, bookings and orders.',
 yearsP2:'Most comfortable in Meta, TikTok, Snapchat and Google Ads. Happy to own a campaign from the audit to the last sale — and to show you the numbers, not just the promises.',
@@ -511,7 +511,7 @@ meta:['سنتين خبرة','جوجل إدز · ميتا · تيك توك · س�
 heroH:'أنا مش بشغّل إعلانات بس. <span class="hl-t hero-scale-line">أنا بكبّر البيزنس.</span>',
 heroSub:'بساعد البراندات الطموحة تكبر من خلال ميديا باينج مبنية على البيانات واختبار الكرياتيف واستراتيجيات إعلانية تركز على التحويل.',
 heroAvail:'متاح لعملاء جدد',
-heroAvailText:'إسلام سنوسي محمود · ميديا باير · مصر والخليج',
+heroAvailText:'إسلام سنوسي محمود',heroRoleText:'ميديا باير · مصر والخليج',
 yearsH:'سنتان من تحويل الإنفاق الإعلاني إلى مبيعات.',
 yearsP1:'أنا ميديا باير بيهتم بأول جنيه بتصرفه على الإعلانات. أدرت ووسّعت حملات أداء لعيادات ومتاجر وبراندات في مصر والخليج والعراق وسوريا — وحوّلت الإنفاق لمبيعات وحجوزات وأوردرات.',
 yearsP2:'أكتر المنصات اللي مرتاح فيها: ميتا وتيك توك وسناب شات وجوجل إدز. وأقدر أمسك الحملة من الفحص لحد آخر بيعة — وأوريك الأرقام مش الوعود بس.',
@@ -1221,7 +1221,7 @@ function tpl(L){const c=C[L];let W;return `
 </div>
 </div>
 </div>
-<div class="avail-bar" data-rev><span class="avail-dot">●</span><span>${c.heroAvailText}</span></div>
+<div class="avail-bar" data-rev><span class="avail-name">${c.heroAvailText}</span><span class="avail-role">${c.heroRoleText}</span></div>
 </section>
 <section class="grow-band" id="grow"><h2 class="d" data-rev>How I help you <span>grow</span></h2><p class="grow-sub" data-rev>I can help you by providing the following services</p><div class="grow-grid"><article class="grow-card" data-rev><span class="grow-num m">01 ↗</span><h3>Media Buying</h3><p>Strategic campaign management across Meta, Google, TikTok and Snapchat.</p></article><article class="grow-card" data-rev><span class="grow-num m">02 ↗</span><h3>Creative Strategy</h3><p>Data-driven creative concepts, hooks, messaging and structured testing.</p></article><article class="grow-card" data-rev><span class="grow-num m">03 ↗</span><h3>Tracking & Analytics</h3><p>Conversion tracking, GA4, pixels and actionable performance reporting.</p></article><article class="grow-card" data-rev><span class="grow-num m">04 ↗</span><h3>Growth Strategy</h3><p>Build a structured growth roadmap aligned with your business economics.</p></article><article class="grow-card" data-rev><span class="grow-num m">05 ↗</span><h3>Business Automation</h3><p>I use automation to solve business problems, reduce costs and speed up operations.</p></article><article class="grow-card" data-rev><span class="grow-num m">06 ↗</span><h3>CRM System</h3><p>I provide a CRM system that helps your team collect and manage customer conversations in one place.</p></article><article class="grow-card" data-rev><span class="grow-num m">07 ↗</span><h3>AI Designs</h3><p>I provide AI-powered designs if you do not have a designer.</p></article><article class="grow-card" data-rev><span class="grow-num m">08 ↗</span><h3>Daily & Monthly Reports</h3><p>I provide daily and monthly reports that help you track sales results and advertising campaign performance.</p></article><article class="grow-card" data-rev><span class="grow-num m">09 ↗</span><h3>Interactive Dashboard</h3><p>I build an interactive dashboard where you can monitor sales and advertising campaigns in real time.</p></article></div></section>
 ${(W=`<section class="band logo-wall" id="brand-logos"><h2 class="d big sw">${c.lh}</h2><p class="results-intro">${c.lt}</p><div class="logo-rows">${[0,1,2].map(row=>{const items=LOGO_BRANDS.filter((_,i)=>i%3===row),group=items.map(b=>`<div class="wall-logo" title="${b[L].client} — ${b[L].market} — ${b[L].sector}">${brandLogo(b,b[L],false,true)}<div class="wall-logo-info"><strong>${b[L].client}</strong><span>${b[L].market} · ${b[L].sector}</span></div></div>`).join('');return `<div class="logo-row"><div class="logo-track${row===1?' reverse':''}"><div class="logo-group">${group}</div><div class="logo-group" aria-hidden="true">${group}</div></div></div>`}).join('')}</div></section>
