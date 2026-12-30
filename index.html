@@ -491,7 +491,7 @@ footer{background:#03101b;color:#f4fafc}
 /* ===== EDIT HERE: all names, numbers and copy live in C ===== */
 const C={
 en:{name:'ESLAM SENOSY MAHMOUD',mono:'ES',kick:'Media Buyer · Egypt & GCC',
-nav:[['brand-logos','Brands'],['work','Experience'],['projects','Projects'],['blog','Blog'],['faq','FAQ'],['book','Book a call']],
+nav:[['brand-logos','Brands'],['work','Experience'],['projects','Projects'],['blog','Blog'],['/workflows.html','Workflows'],['faq','FAQ'],['book','Book a call']],
 meta:['2 years','Google Ads · Meta · TikTok · Snapchat · Shopify','Egypt · GCC · Iraq · Syria'],
 heroH:'I don’t just run ads <span class="hl-t hero-scale-line">I scale businesses</span>',
 heroSub:'I help ambitious brands grow through data-driven media buying, creative testing and conversion-focused advertising strategies',
@@ -528,7 +528,7 @@ bk:{k:'Book a call',h:'Book your free call',p:'Tell me about your business and y
 fq:[['What budget do I need?','It depends on the sector. We agree a test budget first.'],['Is there a contract?','Monthly. You can stop at any time.'],['How often do I get reports?','Weekly, plus a full monthly report.'],['How fast will I see results?','Early signals in the first 7 days. Stable results after 30.']],
 ct:'Ready to grow your sales? Talk to me now',lk:[['WhatsApp','https://wa.me/201505572650'],['Call','tel:+201505572650'],['Email','https://mail.google.com/mail/?view=cm&fs=1&to=eslam.s.m153@gmail.com'],['LinkedIn','https://www.linkedin.com/in/eslam-senosy'],['Instagram','https://www.instagram.com/mediabuyer_eslam/'],['Facebook','https://www.facebook.com/profile.php?id=61580564301195'],['YouTube','https://youtube.com/@eslamsenosy153']]},
 ar:{name:'إسلام سنوسي محمود',mono:'إ',kick:'ميديا باير · مصر والخليج',
-nav:[['brand-logos','البراندات'],['work','خبرتي'],['projects','المشاريع'],['blog','المدونة'],['faq','أسئلة'],['book','احجز مكالمة']],
+nav:[['brand-logos','البراندات'],['work','خبرتي'],['projects','المشاريع'],['blog','المدونة'],['/workflows.html','الوركفلوز'],['faq','أسئلة'],['book','احجز مكالمة']],
 meta:['سنتين خبرة','جوجل إدز · ميتا · تيك توك · سناب شات · شوبيفاي','مصر · الخليج · العراق · سوريا'],
 heroH:'أنا مش بشغّل إعلانات بس <span class="hl-t hero-scale-line">أنا بكبّر البيزنس</span>',
 heroSub:'بساعد البراندات الطموحة تكبر من خلال ميديا باينج مبنية على البيانات واختبار الكرياتيف واستراتيجيات إعلانية تركز على التحويل',
@@ -1232,7 +1232,7 @@ const HERO_PLATFORMS=[['Google Ads','googleads'],['Meta','meta'],['TikTok','tikt
 const heroPlatforms=()=>HERO_PLATFORMS.map(([name,file],i)=>`<span class="hero-platform ${file}" style="--i:${i}"><img src="${HERO_LOGO_PATH+file}.svg" alt="${name}" title="${name}" loading="eager"></span>`).join('');
 
 function tpl(L){const c=C[L];let W;return `
-<nav id="nav"><div class="bar"><a class="logo d" href="#top" aria-label="Top">${c.mono}</a><ul>${c.nav.map(([h,t])=>`<li><a class="pill" href="#${h}" data-h="${h}"><span>${t}</span></a></li>`).join('')}<li><button class="pill" data-cv><span>${c.bk.cvn}</span></button></li><li><button class="pill" id="lang"><span>${L=='en'?'عربي':'EN'}</span></button></li></ul></div></nav>
+<nav id="nav"><div class="bar"><a class="logo d" href="#top" aria-label="Top">${c.mono}</a><ul>${c.nav.map(([h,t])=>`<li><a class="pill" href="${h.startsWith('/')?h:'#'+h}" data-h="${h}"><span>${t}</span></a></li>`).join('')}<li><button class="pill" data-cv><span>${c.bk.cvn}</span></button></li><li><button class="pill" id="lang"><span>${L=='en'?'عربي':'EN'}</span></button></li></ul></div></nav>
 <div id="dock">${soc(c)}</div>
 <section class="hero2 dark" id="top"><div class="hero2-grid">
 <figure class="hero2-photo" data-rev><img src="${PHOTO}" alt="${c.name}"></figure>
