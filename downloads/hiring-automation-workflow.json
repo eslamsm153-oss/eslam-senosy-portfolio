@@ -1,0 +1,23 @@
+{
+  "name": "Hiring Automation - Calendly Booking to Sheet + HR Invite (template)",
+  "nodes": [
+    {"parameters": {"httpMethod": "POST", "path": "calendly-booking", "responseMode": "onReceived"}, "id": "webhook", "name": "Calendly Webhook", "type": "n8n-nodes-base.webhook", "typeVersion": 2, "position": [0, 0]},
+    {"parameters": {"conditions": {"options": {"caseSensitive": true}, "conditions": [{"leftValue": "={{ $json.body.event }}", "rightValue": "invitee.created", "operator": {"type": "string", "operation": "equals"}}]}}, "id": "is-booking", "name": "Only New Booking", "type": "n8n-nodes-base.if", "typeVersion": 2, "position": [220, 0]},
+    {"parameters": {"operation": "append", "documentId": {"__rl": true, "value": "REPLACE_WITH_BOOKINGS_SHEET_ID", "mode": "id"}, "sheetName": {"__rl": true, "value": "Sheet1", "mode": "name"}, "columns": {"mappingMode": "defineBelow", "value": {"الاسم": "={{ $json.body.payload.name }}", "الإيميل": "={{ $json.body.payload.email }}", "الموعد": "={{ $json.body.payload.scheduled_event.start_time }}", "الحالة": "محجوز"}}}, "id": "append-booking", "name": "Append Booking to Sheet", "type": "n8n-nodes-base.googleSheets", "typeVersion": 4.5, "position": [440, -80]},
+    {"parameters": {"amount": 60, "unit": "seconds"}, "id": "wait", "name": "Wait 60s (Calendly race)", "type": "n8n-nodes-base.wait", "typeVersion": 1.1, "position": [440, 120]},
+    {"parameters": {"operation": "getAll", "calendar": {"__rl": true, "value": "primary", "mode": "list"}, "timeMin": "={{ $json.body.payload.scheduled_event.start_time }}", "timeMax": "={{ $json.body.payload.scheduled_event.end_time }}", "options": {"singleEvents": true}}, "id": "find-event", "name": "Find Calendar Event", "type": "n8n-nodes-base.googleCalendar", "typeVersion": 1.3, "position": [660, 120]},
+    {"parameters": {"operation": "update", "calendar": {"__rl": true, "value": "primary", "mode": "list"}, "eventId": "={{ $json.id }}", "updateFields": {"attendees": ["REPLACE_WITH_HR_EMAIL"]}, "options": {"sendUpdates": "all"}}, "id": "invite-hr", "name": "Invite HR to Event", "type": "n8n-nodes-base.googleCalendar", "typeVersion": 1.3, "position": [880, 120]},
+    {"parameters": {"conditions": {"options": {"caseSensitive": true}, "conditions": [{"leftValue": "={{ $json.body.event }}", "rightValue": "invitee.canceled", "operator": {"type": "string", "operation": "equals"}}]}}, "id": "is-cancel", "name": "Only Cancellation", "type": "n8n-nodes-base.if", "typeVersion": 2, "position": [220, 320]},
+    {"parameters": {"operation": "update", "documentId": {"__rl": true, "value": "REPLACE_WITH_BOOKINGS_SHEET_ID", "mode": "id"}, "sheetName": {"__rl": true, "value": "Sheet1", "mode": "name"}, "columns": {"mappingMode": "defineBelow", "matchingColumns": ["الإيميل"], "value": {"الإيميل": "={{ $json.body.payload.email }}", "الحالة": "ملغي"}}}, "id": "mark-cancelled", "name": "Mark Cancelled in Sheet", "type": "n8n-nodes-base.googleSheets", "typeVersion": 4.5, "position": [440, 320]}
+  ],
+  "connections": {
+    "Calendly Webhook": {"main": [[{"node": "Only New Booking", "type": "main", "index": 0}, {"node": "Only Cancellation", "type": "main", "index": 0}]]},
+    "Only New Booking": {"main": [[{"node": "Append Booking to Sheet", "type": "main", "index": 0}, {"node": "Wait 60s (Calendly race)", "type": "main", "index": 0}]]},
+    "Wait 60s (Calendly race)": {"main": [[{"node": "Find Calendar Event", "type": "main", "index": 0}]]},
+    "Find Calendar Event": {"main": [[{"node": "Invite HR to Event", "type": "main", "index": 0}]]},
+    "Only Cancellation": {"main": [[{"node": "Mark Cancelled in Sheet", "type": "main", "index": 0}]]}
+  },
+  "settings": {"executionOrder": "v1"},
+  "meta": {"templateCredsSetupCompleted": false},
+  "notes": "Template sanitized: replace REPLACE_WITH_BOOKINGS_SHEET_ID and REPLACE_WITH_HR_EMAIL, connect Google Sheets/Calendar credentials in n8n, and point the Calendly webhook subscription (invitee.created + invitee.canceled) at this workflow production URL. No tokens included."
+}
