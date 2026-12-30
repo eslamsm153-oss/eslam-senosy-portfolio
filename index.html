@@ -584,7 +584,7 @@ const DEFAULT_C=JSON.parse(JSON.stringify(C));
 function mergeDeep(target,source){Object.entries(source||{}).forEach(([k,v])=>{if(v&&typeof v==='object'&&!Array.isArray(v)&&target[k]&&typeof target[k]==='object'&&!Array.isArray(target[k]))mergeDeep(target[k],v);else target[k]=v});return target}
 function readAdminState(){try{const value=JSON.parse(localStorage.getItem(ADMIN_KEY)||'{}');return value&&typeof value==='object'?value:{}}catch(e){return {}}}
 let ADMIN_STATE=readAdminState();
-['en','ar'].forEach(lang=>mergeDeep(C[lang],ADMIN_STATE.content&&ADMIN_STATE.content[lang]));C[lang].nav=JSON.parse(JSON.stringify(DEFAULT_C[lang].nav));
+['en','ar'].forEach(lang=>{mergeDeep(C[lang],ADMIN_STATE.content&&ADMIN_STATE.content[lang]);C[lang].nav=JSON.parse(JSON.stringify(DEFAULT_C[lang].nav))});
 
 /* ===== PROJECTS: one object = one card + one detail page. To ADD a project, copy a whole {...} block. To REMOVE one, delete its block.
    img: cover image. Published pages block remote image URLs, so use a data: URI (embedded image) or send me the photo and I embed it. Empty = generated art.
